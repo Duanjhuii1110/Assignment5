@@ -103,15 +103,6 @@ header .gh-btn:hover b{transform:translate(2px,-2px)}
 .stat b{font-family:var(--black);font-size:clamp(30px,4vw,46px);font-weight:900;display:block;line-height:1;color:var(--silver)}
 .stat span{font-size:11px;color:var(--mist);display:block;margin-top:9px;line-height:1.4}
 
-/* notes */
-.notes{padding:0 clamp(20px,5vw,80px) clamp(60px,10vh,120px)}
-.note-list{margin-top:clamp(28px,4vh,46px);display:grid;gap:0}
-.note{display:grid;grid-template-columns:80px 1fr;gap:clamp(16px,3vw,48px);padding:clamp(22px,3.4vh,38px) 0;border-top:1px solid var(--line);align-items:start}
-.note:last-child{border-bottom:1px solid var(--line)}
-.note .idx{font-family:var(--black);font-weight:900;font-size:clamp(26px,3.4vw,42px);color:var(--dim);line-height:1}
-.note h3{font-size:clamp(17px,2vw,22px);font-weight:600;margin-bottom:10px}
-.note p{color:var(--mist);font-size:14px;line-height:1.85;max-width:720px}
-
 /* contact */
 .contact{padding:clamp(28px,5vh,54px) clamp(20px,5vw,80px) clamp(60px,10vh,120px)}
 .contact-list{margin-top:clamp(28px,4vh,46px)}
@@ -179,7 +170,6 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
   header .logo small{display:none}
   .resume-box{grid-template-columns:1fr}
   .detail{grid-template-columns:1fr}
-  .note{grid-template-columns:52px 1fr;gap:14px}
   .stats{gap:8px}
   .stat{padding:14px 10px}
   .contact-row{grid-template-columns:1fr auto;gap:4px 12px}
@@ -281,16 +271,6 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
     </div></div>
   </section>
 
-  <!-- 附 设计说明 -->
-  <section id="notes">
-    <div class="band"><div class="band-in reveal"><div class="t">DESIGN NOTES</div><div class="n">附 / 为什么这样做</div></div></div>
-    <div class="notes"><div class="note-list">
-      <div class="note reveal"><div class="idx">01</div><div><h3>问题：四份作业散在四个网址</h3><p>这学期的作品分别躺在四个不同的 GitHub 链接里，风格也各不相同——黑红的档案、米白的博客、3D 的传播实验、图表密集的数据新闻。老师想一次看完，得开四个网页。这个作品集要解决的，就是"统一入口"这件事。</p></div></div>
-      <div class="note reveal"><div class="idx">02</div><div><h3>用户：老师、同学，和未来看作品的人</h3><p>我先想清楚谁会看：课堂上要展示，老师要快速找到作品，同学想参考，将来也可能有人翻到这里。所以我把简历放在显眼处、作品一眼能点开、每件作品都能一键跳到原网址——让不同目的的人都能三步内到达。</p></div></div>
-      <div class="note reveal"><div class="idx">03</div><div><h3>决策：超大字滚动杂志 + 银白统一色</h3><p>四件作品视觉差异太大，与其给它们换皮，不如用一个中性的外壳装起来。我选了深炭灰底配银白大字——银白不跟任何一件作品撞色，反而能把它们衬得更清楚。整页做成一条向下滚动的动线，像翻一本杂志。</p></div></div>
-      <div class="note reveal"><div class="idx">04</div><div><h3>创新：不是新技术，是体验与场景</h3><p>作品集本身可以装进手机桌面、全屏打开，扫码即看，不用下载、不用审核。简历做成可以点开的一层，读者决定看多深。真正的价值不在用了什么框架，而在老师一次就能走完我整个学期，读者能自己控制看简历的深度。</p></div></div>
-    </div></div>
-  </section>
 </main>
 
 <footer>
