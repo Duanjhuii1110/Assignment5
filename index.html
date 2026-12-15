@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191B1D">
+<meta name="description" content="段佳慧 · 西北大学智能传播专业 · 个人简历与作品集">
+<title>段佳慧 · 作品集　DUAN JIAHUI PORTFOLIO</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./assets/icon.png">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#191B1D; --bg2:#202326; --card:#232629;
+  --silver:#E6E8E9; --mist:#A8ADB2; --dim:#6E7479; --line:#3A3E42;
+  --sans:'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei',sans-serif;
+  --black:'Arial Black','Helvetica Neue',Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--silver);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:200;pointer-events:none}
+#intro .panel{position:absolute;left:0;right:0;height:50.2%;background:var(--bg);transition:transform 1s cubic-bezier(.76,0,.24,1)}
+#intro .p-top{top:0;border-bottom:1px solid var(--line)}
+#intro .p-bot{bottom:0;border-top:1px solid var(--line)}
+#intro .brand{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;transition:opacity .5s}
+#intro .brand b{font-family:var(--black);font-size:clamp(28px,6vw,64px);letter-spacing:-.03em;font-weight:900}
+#intro .brand span{font-size:11px;letter-spacing:.42em;color:var(--dim)}
+html.opened #intro .p-top{transform:translateY(-101%)}
+html.opened #intro .p-bot{transform:translateY(101%)}
+html.opened #intro .brand{opacity:0}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,54px);background:rgba(25,27,29,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .logo{font-family:var(--black);font-weight:900;font-size:15px;letter-spacing:.02em}
+header .logo small{color:var(--dim);font-family:var(--sans);font-weight:400;font-size:11px;letter-spacing:.18em;margin-left:10px}
+header nav{display:flex;gap:clamp(14px,2.4vw,36px);font-size:13px;color:var(--mist)}
+header nav a{cursor:pointer;transition:color .25s;position:relative}
+header nav a:hover{color:var(--silver)}
+header nav a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--silver);transition:width .3s}
+header nav a:hover::after{width:100%}
+
+/* reveal */
+.reveal{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal{opacity:0;transform:translateY(38px)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px clamp(20px,5vw,80px) 60px;position:relative;overflow:hidden}
+.hero .kicker{font-size:11px;letter-spacing:.4em;color:var(--dim);margin-bottom:clamp(24px,5vh,60px)}
+.hero .mega{font-family:var(--black);font-weight:900;font-size:clamp(88px,20vw,290px);line-height:.8;letter-spacing:-.045em;position:relative;width:max-content;max-width:100%}
+.hero .mega .ghost{display:block;color:transparent;-webkit-text-stroke:2px var(--dim);transform:translate(3vw,2.4vh)}
+.hero .sub{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 26px;margin-top:clamp(30px,6vh,68px)}
+.hero .sub .cn{font-size:clamp(18px,2.4vw,28px);letter-spacing:.04em}
+.hero .sub .en{font-size:12px;letter-spacing:.24em;color:var(--mist)}
+.hero .lead{max-width:560px;color:var(--mist);font-size:clamp(13px,1.5vw,16px);line-height:1.85;margin-top:20px}
+.hero .scroll{margin-top:auto;padding-top:50px;font-size:11px;letter-spacing:.3em;color:var(--dim);display:flex;align-items:center;gap:12px}
+.hero .scroll i{display:block;width:46px;height:1px;background:var(--dim);position:relative}
+.hero .scroll i::after{content:'';position:absolute;right:0;top:-2px;width:6px;height:5px;border-right:1px solid var(--dim);border-bottom:1px solid var(--dim);transform:rotate(-45deg)}
+
+/* band */
+.band{padding:clamp(60px,10vh,130px) clamp(20px,5vw,80px) 0}
+.band-in{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;align-items:baseline}
+.band-in .t{font-family:var(--black);font-weight:900;font-size:clamp(38px,7.5vw,110px);letter-spacing:-.03em;line-height:1}
+.band-in .n{font-size:12px;letter-spacing:.28em;color:var(--dim)}
+
+/* works grid */
+.works{padding:clamp(28px,5vh,54px) clamp(20px,5vw,80px) clamp(60px,10vh,120px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:clamp(16px,2.2vw,30px)}
+.card{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;border:1px solid var(--line);background:var(--card)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1);opacity:.92}
+.card:hover img{transform:scale(1.07);opacity:1}
+.card .num{position:absolute;top:10px;left:18px;font-family:var(--black);font-weight:900;font-size:76px;line-height:1;color:rgba(230,232,233,.2);letter-spacing:-.05em;transition:color .4s}
+.card:hover .num{color:rgba(230,232,233,.4)}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:52px 22px 20px;background:linear-gradient(transparent,rgba(10,11,12,.9))}
+.card .cap .ct{font-size:clamp(17px,2vw,23px);font-weight:600;letter-spacing:.01em;line-height:1.3}
+.card .cap .ce{font-size:10px;letter-spacing:.18em;color:var(--mist);margin-top:6px;text-transform:uppercase}
+.card .go{position:absolute;top:20px;right:20px;width:34px;height:34px;border:1px solid rgba(230,232,233,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;opacity:0;transform:translate(-6px,6px);transition:.4s}
+.card:hover .go{opacity:1;transform:none}
+
+/* resume section */
+.resume{padding:0 clamp(20px,5vw,80px) clamp(70px,11vh,130px)}
+.resume-box{border:1px solid var(--line);border-radius:16px;padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,4vw,60px);align-items:center;background:var(--bg2)}
+.resume-box .big{font-family:var(--black);font-weight:900;font-size:clamp(46px,8vw,120px);line-height:.86;letter-spacing:-.04em}
+.resume-box .big span{color:transparent;-webkit-text-stroke:1.5px var(--dim)}
+.resume-box p{color:var(--mist);font-size:14px;line-height:1.9;margin:18px 0 26px;max-width:520px}
+.btn{display:inline-flex;align-items:center;gap:14px;border:1px solid var(--silver);border-radius:100px;padding:13px 24px;font-size:13px;cursor:pointer;transition:.3s;background:transparent;color:var(--silver)}
+.btn:hover{background:var(--silver);color:var(--bg)}
+.btn .arw{font-size:17px;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--card);border-radius:12px;padding:18px 14px}
+.stat b{font-family:var(--black);font-size:clamp(30px,4vw,46px);font-weight:900;display:block;line-height:1;color:var(--silver)}
+.stat span{font-size:11px;color:var(--mist);display:block;margin-top:9px;line-height:1.4}
+
+/* notes */
+.notes{padding:0 clamp(20px,5vw,80px) clamp(60px,10vh,120px)}
+.note-list{margin-top:clamp(28px,4vh,46px);display:grid;gap:0}
+.note{display:grid;grid-template-columns:80px 1fr;gap:clamp(16px,3vw,48px);padding:clamp(22px,3.4vh,38px) 0;border-top:1px solid var(--line);align-items:start}
+.note:last-child{border-bottom:1px solid var(--line)}
+.note .idx{font-family:var(--black);font-weight:900;font-size:clamp(26px,3.4vw,42px);color:var(--dim);line-height:1}
+.note h3{font-size:clamp(17px,2vw,22px);font-weight:600;margin-bottom:10px}
+.note p{color:var(--mist);font-size:14px;line-height:1.85;max-width:720px}
+
+/* footer */
+footer{padding:clamp(50px,9vh,110px) clamp(20px,5vw,80px) 40px;border-top:1px solid var(--line)}
+footer .fm{font-family:var(--black);font-weight:900;font-size:clamp(44px,10vw,150px);letter-spacing:-.045em;line-height:.84}
+footer .fm span{color:transparent;-webkit-text-stroke:1.5px var(--dim)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;margin-top:clamp(30px,5vh,60px);font-size:13px;color:var(--mist)}
+footer .row a{border-bottom:1px solid var(--dim);padding-bottom:2px;transition:color .25s}
+footer .row a:hover{color:var(--silver)}
+footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;margin-top:20px}
+
+/* overlay */
+.overlay{position:fixed;inset:0;z-index:120;background:var(--bg);transform:translateY(100%);visibility:hidden;transition:transform .62s cubic-bezier(.76,0,.24,1),visibility .62s;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.overlay.open{transform:none;visibility:visible}
+.overlay .close{position:sticky;top:0;float:right;margin:22px clamp(20px,5vw,60px) 0;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--silver);font-size:22px;cursor:pointer;transition:.3s}
+.overlay .close:hover{border-color:var(--silver);transform:rotate(90deg)}
+.wrap{max-width:1180px;margin:0 auto;padding:40px clamp(20px,5vw,60px) 90px}
+.detail{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,60px);align-items:start;padding-top:30px}
+.detail .shot{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.detail .shot img{width:100%;height:auto}
+.detail .dnum{font-family:var(--black);font-weight:900;font-size:clamp(60px,9vw,120px);line-height:.8;color:var(--dim);letter-spacing:-.05em}
+.detail .dtitle{font-size:clamp(28px,4vw,52px);font-weight:600;line-height:1.15;margin:22px 0 8px}
+.detail .den{font-size:12px;letter-spacing:.22em;color:var(--mist);text-transform:uppercase}
+.detail .dmeta{font-size:12px;color:var(--dim);margin-top:14px;letter-spacing:.06em}
+.detail .ddesc{color:var(--mist);font-size:clamp(14px,1.6vw,17px);line-height:1.9;margin:28px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.tags span{font-size:12px;color:var(--mist);border:1px solid var(--line);border-radius:100px;padding:7px 14px}
+.visit{display:inline-flex;align-items:center;gap:16px;background:var(--silver);color:var(--bg);border-radius:100px;padding:15px 28px;font-size:14px;font-weight:600;transition:.3s}
+.visit:hover{transform:translateY(-3px)}
+.detail .hintline{font-size:11px;color:var(--dim);margin-top:18px;letter-spacing:.08em}
+
+/* resume panel (chapter structure) */
+.resumePanel{max-width:760px;margin:0 auto;padding-top:34px}
+.rp-head{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.2em;color:var(--mist);border-bottom:1px solid var(--line);padding-bottom:14px}
+.rp-title{font-size:clamp(30px,5vw,48px);font-weight:600;margin:30px 0 24px}
+.rp-name{font-family:var(--black);font-weight:900;font-size:clamp(40px,7vw,76px);letter-spacing:-.03em;line-height:.9}
+.rp-name small{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--mist);letter-spacing:.18em;margin-left:14px}
+.rp-school{color:var(--mist);font-size:13px;margin:14px 0 24px}
+.rp-intro{font-size:15px;line-height:1.95;max-width:660px}
+.rp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:32px 0 40px}
+.rp-stats .stat b{color:var(--silver)}
+.rp-h{font-size:14px;font-weight:600;letter-spacing:.06em;margin:34px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.rp-list{font-size:14px;line-height:1.9;color:var(--mist);padding-left:20px}
+.rp-list li{margin-bottom:7px}
+.rp-tags{display:flex;flex-wrap:wrap;gap:8px}
+.rp-tags span{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:7px 13px;color:var(--mist)}
+.rp-contact{font-size:14px;line-height:2;color:var(--mist)}
+.rp-contact b{color:var(--silver);font-weight:400}
+
+@media(max-width:720px){
+  header nav{display:none}
+  .resume-box{grid-template-columns:1fr}
+  .detail{grid-template-columns:1fr}
+  .note{grid-template-columns:52px 1fr;gap:14px}
+  .stats{gap:8px}
+  .stat{padding:14px 10px}
+  .hero .mega .ghost{-webkit-text-stroke-width:1.4px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal,.card img,#intro .panel,#intro .brand,.overlay{transition:none!important}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div id="intro">
+  <div class="panel p-top"></div>
+  <div class="panel p-bot"></div>
+  <div class="brand"><b>DUAN JIAHUI</b><span>PORTFOLIO · 2026</span></div>
+</div>
+
+<header>
+  <div class="logo">DUAN JIAHUI <small>段佳慧 · 作品集</small></div>
+  <nav>
+    <a data-to="works">作品 WORKS</a>
+    <a data-to="about">关于 ABOUT</a>
+    <a id="navResume">简历 RESUME</a>
+    <a data-to="notes">设计说明</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="kicker reveal">个人简历与作品集　/　NEW MEDIA INTERACTION DESIGN</div>
+    <h1 class="mega reveal"><span class="solid">DUAN</span><span class="ghost">JIAHUI</span></h1>
+    <div class="sub reveal">
+      <span class="cn">把做过的，都留下。</span>
+      <span class="en">DUAN JIAHUI · NORTHWEST UNIVERSITY</span>
+    </div>
+    <p class="lead reveal">西北大学新闻传播学院智能传播专业。这是我一学期做过的东西——一个视频、一本博客、一场舆论实验、一份新闻档案，还有一次关于城市的调查。往下滚，一件件看。</p>
+    <div class="scroll"><i></i> 向下滚动</div>
+  </section>
+
+  <section id="works">
+    <div class="band"><div class="band-in reveal"><div class="t">SELECTED WORKS</div><div class="n">05 件作品 / 2025—2026</div></div></div>
+    <div class="works"><div class="grid" id="grid"></div></div>
+  </section>
+
+  <section id="about">
+    <div class="band"><div class="band-in reveal"><div class="t">ABOUT ME</div><div class="n">简历 / RESUME</div></div></div>
+    <div class="resume">
+      <div class="resume-box reveal">
+        <div>
+          <div class="big">一段<span>自述</span></div>
+          <p>我是段佳慧，智能传播专业在读，做过实地跟车调研和数据新闻。关注儿童权益、性别平等和城市里那些容易被忽略的人——我想让数据替他们说话。做事细致，线上协作响应快，愿意从资料整理做起。</p>
+          <button class="btn" id="openResume">打开我的完整简历 <span class="arw">↗</span></button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>01</b><span>全国一等奖</span></div>
+          <div class="stat"><b>05</b><span>条调研线路</span></div>
+          <div class="stat"><b>05</b><span>件在线作品</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes">
+    <div class="band"><div class="band-in reveal"><div class="t">DESIGN NOTES</div><div class="n">为什么这样做</div></div></div>
+    <div class="notes"><div class="note-list">
+      <div class="note reveal"><div class="idx">01</div><div><h3>问题：四份作业散在四个网址</h3><p>这学期的作品分别躺在四个不同的 GitHub 链接里，风格也各不相同——黑红的档案、米白的博客、3D 的传播实验、图表密集的数据新闻。老师想一次看完，得开四个网页。这个作品集要解决的，就是"统一入口"这件事。</p></div></div>
+      <div class="note reveal"><div class="idx">02</div><div><h3>用户：老师、同学，和未来看作品的人</h3><p>我先想清楚谁会看：课堂上要展示，老师要快速找到作品，同学想参考，将来也可能有人翻到这里。所以我把简历放在显眼处、作品一眼能点开、每件作品都能一键跳到原网址——让不同目的的人都能三步内到达。</p></div></div>
+      <div class="note reveal"><div class="idx">03</div><div><h3>决策：超大字滚动杂志 + 银白统一色</h3><p>四件作品视觉差异太大，与其给它们换皮，不如用一个中性的外壳装起来。我选了深炭灰底配银白大字——银白不跟任何一件作品撞色，反而能把它们衬得更清楚。整页做成一条向下滚动的动线，像翻一本杂志。</p></div></div>
+      <div class="note reveal"><div class="idx">04</div><div><h3>创新：不是新技术，是体验与场景</h3><p>作品集本身可以装进手机桌面、全屏打开，扫码即看，不用下载、不用审核。简历做成可以点开的一层，读者决定看多深。真正的价值不在用了什么框架，而在老师一次就能走完我整个学期，读者能自己控制看简历的深度。</p></div></div>
+    </div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="fm">把做过的<span>，</span><br>都留下<span>。</span></div>
+  <div class="row">
+    <span>段佳慧　·　西北大学 新闻传播学院 智能传播专业</span>
+    <a href="mailto:786206703@qq.com">786206703@qq.com</a>
+    <a href="https://duanjhuii1110.github.io" target="_blank" rel="noopener">duanjhuii1110.github.io ↗</a>
+  </div>
+  <div class="copy">DUAN JIAHUI PORTFOLIO　·　2026　·　ALL WORKS SHOWN WITH PERMISSION</div>
+</footer>
+
+<div class="overlay" id="detailOv">
+  <button class="close" aria-label="关闭">×</button>
+  <div class="wrap"><div class="detail">
+    <div class="shot"><img id="dImg" src="" alt="作品截图"></div>
+    <div>
+      <div class="dnum" id="dNum"></div>
+      <h2 class="dtitle" id="dTitle"></h2>
+      <div class="den" id="dEn"></div>
+      <div class="dmeta" id="dMeta"></div>
+      <p class="ddesc" id="dDesc"></p>
+      <div class="tags" id="dTags"></div>
+      <a class="visit" id="dVisit" href="#" target="_blank" rel="noopener">查看作品 <span>↗</span></a>
+      <div class="hintline">点右上角 × 返回作品墙</div>
+    </div>
+  </div></div>
+</div>
+
+<div class="overlay" id="resumeOv">
+  <button class="close" aria-label="关闭">×</button>
+  <div class="wrap"><div class="resumePanel">
+    <div class="rp-head"><span>A SHEET OF PAPER / RESUME</span><span>2026</span></div>
+    <h2 class="rp-title">我的简历</h2>
+    <div class="rp-name">段佳慧<small>DUAN JIAHUI</small></div>
+    <div class="rp-school">西北大学　新闻传播学院　智能传播专业　2025 级本科</div>
+    <p class="rp-intro">我是段佳慧，智能传播专业在读，做过实地跟车调研和数据新闻。关注儿童权益、性别平等和城市里那些容易被忽略的人——我想让数据替他们说话。做事细致，线上协作响应快，愿意从资料整理做起。</p>
+    <div class="rp-stats">
+      <div class="stat"><b>01</b><span>全国一等奖</span></div>
+      <div class="stat"><b>05</b><span>条调研线路</span></div>
+      <div class="stat"><b>05</b><span>件在线作品</span></div>
+    </div>
+    <div class="rp-h">我正在做</div>
+    <ul class="rp-list">
+      <li>把五条线路的跟车记录做成手机上能看的数据新闻</li>
+      <li>用 ECharts / SVG 写不依赖外部库的交互图表</li>
+      <li>给公众号做图文排版和信息长图</li>
+      <li>关注儿童权益、性别平等与城市公共生活</li>
+    </ul>
+    <div class="rp-h">我会的工具</div>
+    <div class="rp-tags"><span>HTML / CSS / JavaScript</span><span>ECharts</span><span>SVG</span><span>Canva</span><span>剪映</span><span>公众号排版</span><span>Word / Excel / PPT</span><span>CET-4</span></div>
+    <div class="rp-h">联系我</div>
+    <div class="rp-contact">邮箱　<b>786206703@qq.com</b><br>主页　<b>duanjhuii1110.github.io</b></div>
+  </div></div>
+</div>
+
+<script>
+const WORKS=[
+ {n:'01',cn:'老人与海 · 名著介绍视频',en:'The Old Man and the Sea',meta:'AI 创作 · 68 秒 · 8 段分镜 · 2026',
+  desc:'基于海明威原著，用 AI 工具完成从剧本到成片的全流程。拆解 8 个剧情分镜，逐段生成画面、旁白与提示词，最终合成一条 68 秒的名著讲解短片——讲的是一个"不肯认输的老人"。',
+  tags:['AI 视频','名著解读','剪映'],img:'assets/work1.jpg',url:'https://duanjhuii1110.github.io/2025106079%E6%AE%B5%E4%BD%B3%E6%85%A7/Assignment1/'},
+ {n:'02',cn:'放映手册 · 个人电影博客',en:"DUANJIHUI'S PROGRAM",meta:'网页设计 · Astro · GitHub Pages · 2026',
+  desc:'一个场刊风格的个人电影博客。米白纸面、电影红点缀，六部片做成 3D 立体海报墙，点开即读解说。整站由 Astro 搭建、GitHub Pages 部署，文章用 Markdown 写。',
+  tags:['网页设计','Astro','场刊视觉'],img:'assets/work2.png',url:'https://duanjhuii1110.github.io/Assignment2/'},
+ {n:'03',cn:'沉默的螺旋 · 意见气候广场',en:'The Spiral of Silence',meta:'交互设计 · 传播理论 · Three.js · 2026',
+  desc:'把传播学理论做成可操作的 3D 广场。黄蓝两色人群随你的选择实时变化，让"意见气候"从课本概念变成一场能亲眼看见的从众过程——你看到的是别人的表情，而不是自己的理由。',
+  tags:['交互设计','Three.js','传播理论'],img:'assets/work3.jpg',url:'https://duanjhuii1110.github.io/assignment3/'},
+ {n:'04',cn:'一个判了死刑的人，又活了二十年',en:'The Man Who Came Back',meta:'数据叙事 · 十页档案 · 新闻案例 · 2026',
+  desc:'喜鹊谋杀案式的十页新闻档案，讲孙小果案。黑红分屏开场、童谣计数、缺失的一章、可开关的编者批注——用一整套交互去拆一份被改写过的卷宗，而不是把判决结果平铺出来。',
+  tags:['数据叙事','交互设计','新闻档案'],img:'assets/work4.jpg',url:'https://duanjhuii1110.github.io/Assignment4/'},
+ {n:'05',cn:'四站之遥 · 老年人出行调查',en:'Four Stops Away',meta:'数据新闻 · 13 张交互图表 · 全国一等奖 · 2026',
+  desc:'西安老年人公交与地铁出行差距的实地调查。五条线路分时段跟车记录，做成 13 张手机端自适应的交互图表。作品获第九届全国大学生数字编辑创新大赛数据可视化与数据新闻赛道全国一等奖。',
+  tags:['数据新闻','ECharts','全国一等奖'],img:'assets/work5.jpg',url:'https://duanjhuii1110.github.io/sizhan-zhiyao/'}
+];
+
+const grid=document.getElementById('grid');
+WORKS.forEach((w,i)=>{
+  const c=document.createElement('div');
+  c.className='card reveal';
+  c.innerHTML='<img src="'+w.img+'" alt="'+w.cn+'" loading="lazy"><span class="num">'+w.n+'</span><span class="go">↗</span><div class="cap"><div class="ct">'+w.cn+'</div><div class="ce">'+w.en+'</div></div>';
+  c.onclick=()=>openDetail(i);
+  grid.appendChild(c);
+});
+
+const detailOv=document.getElementById('detailOv');
+const resumeOv=document.getElementById('resumeOv');
+function openDetail(i){
+  const w=WORKS[i];
+  document.getElementById('dImg').src=w.img;
+  document.getElementById('dNum').textContent=w.n;
+  document.getElementById('dTitle').textContent=w.cn;
+  document.getElementById('dEn').textContent=w.en;
+  document.getElementById('dMeta').textContent=w.meta;
+  document.getElementById('dDesc').textContent=w.desc;
+  const tg=document.getElementById('dTags'); tg.innerHTML='';
+  w.tags.forEach(t=>{const s=document.createElement('span');s.textContent=t;tg.appendChild(s)});
+  document.getElementById('dVisit').href=w.url;
+  detailOv.classList.add('open'); document.body.style.overflow='hidden';
+}
+function openResume(){resumeOv.classList.add('open');document.body.style.overflow='hidden'}
+document.querySelectorAll('.overlay .close').forEach(b=>b.onclick=closeAll);
+function closeAll(){detailOv.classList.remove('open');resumeOv.classList.remove('open');document.body.style.overflow=''}
+document.getElementById('openResume').onclick=openResume;
+document.getElementById('navResume').onclick=openResume;
+[detailOv,resumeOv].forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeAll()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+document.querySelectorAll('[data-to]').forEach(a=>a.onclick=()=>{
+  const el=document.getElementById(a.dataset.to);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
+},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const fresh=!sessionStorage.getItem('seen');
+if(fresh){
+  setTimeout(()=>document.documentElement.classList.add('opened'),250);
+  setTimeout(()=>{const i=document.getElementById('intro');if(i&&i.parentNode)i.parentNode.removeChild(i)},1400);
+  sessionStorage.setItem('seen','1');
+}else{
+  const i=document.getElementById('intro');if(i&&i.parentNode)i.parentNode.removeChild(i);
+}
+
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
