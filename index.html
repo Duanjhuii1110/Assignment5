@@ -75,19 +75,27 @@ header .gh-btn:hover b{transform:translate(2px,-2px)}
 .band-in .t{font-family:var(--black);font-weight:900;font-size:clamp(38px,7.5vw,110px);letter-spacing:-.03em;line-height:1}
 .band-in .n{font-size:12px;letter-spacing:.28em;color:var(--dim)}
 
-/* works grid */
-.works{padding:clamp(28px,5vh,54px) clamp(20px,5vw,80px) clamp(60px,10vh,120px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:clamp(16px,2.2vw,30px)}
-.card{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;border:1px solid var(--line);background:var(--card)}
-.card img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1);opacity:.92}
-.card:hover img{transform:scale(1.07);opacity:1}
-.card .num{position:absolute;top:10px;left:18px;font-family:var(--black);font-weight:900;font-size:76px;line-height:1;color:rgba(230,232,233,.2);letter-spacing:-.05em;transition:color .4s}
-.card:hover .num{color:rgba(230,232,233,.4)}
-.card .cap{position:absolute;left:0;right:0;bottom:0;padding:52px 22px 20px;background:linear-gradient(transparent,rgba(10,11,12,.9))}
-.card .cap .ct{font-size:clamp(17px,2vw,23px);font-weight:600;letter-spacing:.01em;line-height:1.3}
-.card .cap .ce{font-size:10px;letter-spacing:.18em;color:var(--mist);margin-top:6px;text-transform:uppercase}
-.card .go{position:absolute;top:20px;right:20px;width:34px;height:34px;border:1px solid rgba(230,232,233,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;opacity:0;transform:translate(-6px,6px);transition:.4s}
-.card:hover .go{opacity:1;transform:none}
+/* works carousel */
+.works{padding:clamp(28px,5vh,54px) 0 clamp(60px,10vh,120px)}
+.stage{position:relative;height:clamp(250px,44vh,440px);perspective:1300px;perspective-origin:50% 46%;overflow:hidden}
+.stage::after{content:'';position:absolute;left:12%;right:12%;bottom:2%;height:30px;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 72%);pointer-events:none;z-index:0}
+.carousel{position:absolute;inset:0;transform-style:preserve-3d}
+.c-card{position:absolute;top:50%;left:50%;width:clamp(210px,27vw,380px);aspect-ratio:16/10;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid var(--line);background:var(--card);transition:transform .62s cubic-bezier(.22,.61,.36,1),opacity .62s,filter .62s,box-shadow .62s;box-shadow:0 24px 54px rgba(0,0,0,.42)}
+.c-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.c-card .num{position:absolute;top:6px;left:16px;font-family:var(--black);font-weight:900;font-size:clamp(38px,4.6vw,66px);line-height:1;color:rgba(230,232,233,.32);letter-spacing:-.05em}
+.c-card .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 15px;background:linear-gradient(transparent,rgba(10,11,12,.92))}
+.c-card .ct{font-size:clamp(13px,1.5vw,19px);font-weight:600;letter-spacing:.01em;line-height:1.3}
+.c-card .ce{font-size:9px;letter-spacing:.16em;color:var(--mist);margin-top:5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-card .go{position:absolute;top:13px;right:13px;width:32px;height:32px;border:1px solid rgba(230,232,233,.65);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;opacity:0;transform:translate(-6px,6px);transition:.4s}
+.c-card.active .go{opacity:1;transform:none}
+.c-card.active{border-color:rgba(230,232,233,.55)}
+.car-ctrl{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:clamp(18px,3vh,30px)}
+.car-ctrl .arw{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--silver);font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s}
+.car-ctrl .arw:hover{background:var(--silver);color:var(--bg);border-color:var(--silver)}
+.car-ctrl .dots{display:flex;gap:9px;align-items:center}
+.car-ctrl .dot{width:7px;height:7px;padding:0;border:none;border-radius:5px;background:var(--dim);cursor:pointer;transition:width .35s,background .35s}
+.car-ctrl .dot.on{width:24px;background:var(--silver)}
+.car-hint{text-align:center;font-size:11px;letter-spacing:.16em;color:var(--dim);margin-top:16px}
 
 /* resume section */
 .resume{padding:0 clamp(20px,5vw,80px) clamp(70px,11vh,130px)}
@@ -179,7 +187,7 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .reveal,.card img,#intro .panel,#intro .brand,.overlay{transition:none!important}
+  .reveal,.c-card,#intro .panel,#intro .brand,.overlay{transition:none!important}
 }
 </style>
 </head>
@@ -252,7 +260,11 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
   <!-- 03 我做了些什么 -->
   <section id="works">
     <div class="band"><div class="band-in reveal"><div class="t">WHAT I'VE DONE</div><div class="n">03 / 我做了些什么 · 05 件作品</div></div></div>
-    <div class="works"><div class="grid" id="grid"></div></div>
+    <div class="works">
+      <div class="stage"><div class="carousel" id="carousel"></div></div>
+      <div class="car-ctrl"><button class="arw" id="carPrev" aria-label="上一个作品">←</button><div class="dots" id="carDots"></div><button class="arw" id="carNext" aria-label="下一个作品">→</button></div>
+      <div class="car-hint">← → 切换 · 点中间卡片查看详情 · 可左右拖动</div>
+    </div>
   </section>
 
   <!-- 04 如何找到我 -->
@@ -345,14 +357,37 @@ const WORKS=[
   tags:['数据新闻','ECharts','全国一等奖'],img:'assets/work5.jpg',url:'https://duanjhuii1110.github.io/sizhan-zhiyao/'}
 ];
 
-const grid=document.getElementById('grid');
+const carousel=document.getElementById('carousel');
+const dotsBox=document.getElementById('carDots');
+const N=WORKS.length;
+let active=0, cards=[], dots=[], suppressClick=false;
 WORKS.forEach((w,i)=>{
   const c=document.createElement('div');
-  c.className='card reveal';
+  c.className='c-card';
   c.innerHTML='<img src="'+w.img+'" alt="'+w.cn+'" loading="lazy"><span class="num">'+w.n+'</span><span class="go">↗</span><div class="cap"><div class="ct">'+w.cn+'</div><div class="ce">'+w.en+'</div></div>';
-  c.onclick=()=>openDetail(i);
-  grid.appendChild(c);
+  c.addEventListener('click',()=>{ if(suppressClick)return; if(i===active){openDetail(i)}else{go(i-active)} });
+  carousel.appendChild(c); cards.push(c);
+  const d=document.createElement('button');
+  d.className='dot'; d.setAttribute('aria-label','第'+(i+1)+'件作品');
+  d.onclick=()=>go(i-active);
+  dotsBox.appendChild(d); dots.push(d);
 });
+function render(){
+  cards.forEach((c,i)=>{
+    let o=(i-active+N)%N; if(o>N/2)o-=N;
+    const a=Math.abs(o);
+    c.style.transform='translate(-50%,-50%) translateX('+(o*44)+'%) translateZ('+(-a*130)+'px) rotateY('+(o*-26)+'deg)';
+    c.style.zIndex=String(20-a);
+    c.style.opacity=a===0?'1':a===1?'.7':'.32';
+    c.style.filter=a===0?'none':a===1?'brightness(.8)':'brightness(.55)';
+    c.classList.toggle('active',i===active);
+  });
+  dots.forEach((d,i)=>d.classList.toggle('on',i===active));
+}
+function go(step){active=(active+step+N)%N;render()}
+document.getElementById('carPrev').onclick=()=>go(-1);
+document.getElementById('carNext').onclick=()=>go(1);
+render();
 
 const detailOv=document.getElementById('detailOv');
 const resumeOv=document.getElementById('resumeOv');
@@ -374,7 +409,25 @@ document.querySelectorAll('.overlay .close').forEach(b=>b.onclick=closeAll);
 function closeAll(){detailOv.classList.remove('open');resumeOv.classList.remove('open');document.body.style.overflow=''}
 document.getElementById('openResume').onclick=openResume;
 [detailOv,resumeOv].forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeAll()}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeAll();
+  if(detailOv.classList.contains('open')||resumeOv.classList.contains('open'))return;
+  if(e.key==='ArrowLeft')go(-1);
+  if(e.key==='ArrowRight')go(1);
+});
+
+const stage=document.querySelector('.stage');
+let dragX=null;
+stage.addEventListener('pointerdown',e=>{dragX=e.clientX});
+stage.addEventListener('pointerup',e=>{
+  if(dragX!==null&&Math.abs(e.clientX-dragX)>8){
+    suppressClick=true;
+    go(e.clientX<dragX?1:-1);
+    setTimeout(()=>{suppressClick=false},60);
+  }
+  dragX=null;
+});
+stage.addEventListener('pointercancel',()=>{dragX=null});
 
 document.querySelectorAll('[data-to]').forEach(a=>a.onclick=()=>{
   const el=document.getElementById(a.dataset.to);
