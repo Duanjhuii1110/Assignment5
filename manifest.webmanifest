@@ -1,0 +1,14 @@
+{
+  "name": "段佳慧 · 作品集",
+  "short_name": "段佳慧",
+  "description": "西北大学智能传播专业 · 个人简历与作品集",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#191B1D",
+  "theme_color": "#191B1D",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "./assets/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
