@@ -76,11 +76,12 @@ header .gh-btn:hover b{transform:translate(2px,-2px)}
 .band-in .n{font-size:12px;letter-spacing:.28em;color:var(--dim)}
 
 /* works carousel */
-.works{padding:clamp(28px,5vh,54px) 0 clamp(60px,10vh,120px)}
-.stage{position:relative;height:clamp(250px,44vh,440px);perspective:1300px;perspective-origin:50% 46%;overflow:hidden}
+#works{min-height:100svh;display:flex;flex-direction:column}
+.works{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,4vh,48px) 0 clamp(30px,5vh,64px)}
+.stage{position:relative;height:clamp(300px,54vh,560px);perspective:1500px;perspective-origin:50% 46%;overflow:hidden}
 .stage::after{content:'';position:absolute;left:12%;right:12%;bottom:2%;height:30px;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 72%);pointer-events:none;z-index:0}
 .carousel{position:absolute;inset:0;transform-style:preserve-3d}
-.c-card{position:absolute;top:50%;left:50%;width:clamp(210px,27vw,380px);aspect-ratio:16/10;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid var(--line);background:var(--card);transition:transform .62s cubic-bezier(.22,.61,.36,1),opacity .62s,filter .62s,box-shadow .62s;box-shadow:0 24px 54px rgba(0,0,0,.42)}
+.c-card{position:absolute;top:50%;left:50%;width:clamp(320px,38vw,680px);aspect-ratio:16/10;border-radius:16px;overflow:hidden;cursor:pointer;border:1px solid var(--line);background:var(--card);transition:transform .62s cubic-bezier(.22,.61,.36,1),opacity .62s,filter .62s,box-shadow .62s;box-shadow:0 24px 54px rgba(0,0,0,.42)}
 .c-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .c-card .num{position:absolute;top:6px;left:16px;font-family:var(--black);font-weight:900;font-size:clamp(38px,4.6vw,66px);line-height:1;color:rgba(230,232,233,.32);letter-spacing:-.05em}
 .c-card .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 15px;background:linear-gradient(transparent,rgba(10,11,12,.92))}
@@ -376,7 +377,7 @@ function render(){
   cards.forEach((c,i)=>{
     let o=(i-active+N)%N; if(o>N/2)o-=N;
     const a=Math.abs(o);
-    c.style.transform='translate(-50%,-50%) translateX('+(o*44)+'%) translateZ('+(-a*130)+'px) rotateY('+(o*-26)+'deg)';
+    c.style.transform='translate(-50%,-50%) translateX('+(o*56)+'%) translateZ('+(-a*120)+'px) rotateY('+(o*-26)+'deg)';
     c.style.zIndex=String(20-a);
     c.style.opacity=a===0?'1':a===1?'.7':'.32';
     c.style.filter=a===0?'none':a===1?'brightness(.8)':'brightness(.55)';
