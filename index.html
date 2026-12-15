@@ -466,11 +466,11 @@ if(fresh){
   const arms=2,pitch=0.34,mobile=()=>W<720;
 
   function addStar(r,th,core){
-    P.push({r:r,th:th,w:core?(0.5+Math.random()*0.9):(0.12+0.35/(0.5+r*2.2)),s:core?(0.6+Math.random()*1.3):(0.5+Math.random()*1.9*(1-r*0.3)),a:(0.16+Math.random()*0.36)*(0.5+r*0.7),c:core?1:(Math.random()<0.5?0:(Math.random()<0.5?1:2)),ph:Math.random()*6.28,ts:0.5+Math.random()*1.9});
+    P.push({r:r,th:th,w:core?(0.5+Math.random()*0.9):(0.12+0.35/(0.5+r*2.2)),s:core?(0.7+Math.random()*1.5):(0.55+Math.random()*2.2*(1-r*0.3)),a:(0.16+Math.random()*0.36)*(0.5+r*0.7),c:core?1:(Math.random()<0.5?0:(Math.random()<0.5?1:2)),ph:Math.random()*6.28,ts:0.5+Math.random()*1.9});
   }
   function build(){
     P=[];ST=[];
-    const nStar=mobile()?900:1700,nCore=mobile()?150:280;
+    const nStar=mobile()?1200:2200,nCore=mobile()?200:340;
     for(let i=0;i<nStar;i++){
       const r=Math.pow(Math.random(),0.6);
       const g=(Math.random()+Math.random()+Math.random()-1.5)*0.5;
@@ -507,13 +507,13 @@ if(fresh){
       ctx.beginPath();ctx.arc(s.x*W+px*10,s.y*H+py*6,s.s,0,6.283);ctx.fill();
     }
     let cx,cy,RX;
-    if(mobile()){cx=W*0.50;cy=H*0.66;RX=Math.max(W*0.50,190);}
-    else{cx=W*0.70;cy=H*0.50;RX=Math.min(W*0.40,H*0.90);}
+    if(mobile()){cx=W*0.50;cy=H*0.66;RX=Math.max(W*0.62,210);}
+    else{cx=W*0.67;cy=H*0.50;RX=Math.min(W*0.47,H*1.05);}
     cx+=px*30;cy+=py*16;
-    const RY=RX*(mobile()?0.42:0.44);
+    const RY=RX*(mobile()?0.44:0.44);
     const gr=ctx.createRadialGradient(cx,cy,0,cx,cy,RX*0.55);
-    gr.addColorStop(0,'rgba(255,244,230,0.36)');
-    gr.addColorStop(0.3,'rgba(222,230,246,0.12)');
+    gr.addColorStop(0,'rgba(255,244,230,0.50)');
+    gr.addColorStop(0.3,'rgba(222,230,246,0.18)');
     gr.addColorStop(1,'rgba(0,0,0,0)');
     ctx.globalAlpha=1;
     ctx.save();
@@ -525,7 +525,7 @@ if(fresh){
       const p=P[i];p.th+=p.w*dt*sp;
       const x=cx+Math.cos(p.th)*p.r*RX,y=cy+Math.sin(p.th)*p.r*RY;
       const tw=0.72+0.28*Math.sin(t*p.ts*1.6+p.ph);
-      ctx.globalAlpha=Math.min(1,p.a*tw*1.45);
+      ctx.globalAlpha=Math.min(1,p.a*tw*1.75);
       ctx.fillStyle=COLS[p.c];
       ctx.beginPath();ctx.arc(x,y,p.s,0,6.283);ctx.fill();
     }
