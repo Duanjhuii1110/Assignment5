@@ -157,22 +157,27 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
 .visit:hover{transform:translateY(-3px)}
 .detail .hintline{font-size:11px;color:var(--dim);margin-top:18px;letter-spacing:.08em}
 
-/* resume panel (chapter structure) */
+/* resume panel (formal resume) */
 .resumePanel{max-width:760px;margin:0 auto;padding-top:34px}
 .rp-head{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.2em;color:var(--mist);border-bottom:1px solid var(--line);padding-bottom:14px}
-.rp-title{font-size:clamp(30px,5vw,48px);font-weight:600;margin:30px 0 24px}
-.rp-name{font-family:var(--black);font-weight:900;font-size:clamp(40px,7vw,76px);letter-spacing:-.03em;line-height:.9}
-.rp-name small{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--mist);letter-spacing:.18em;margin-left:14px}
-.rp-school{color:var(--mist);font-size:13px;margin:14px 0 24px}
-.rp-intro{font-size:15px;line-height:1.95;max-width:660px}
-.rp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:32px 0 40px}
-.rp-stats .stat b{color:var(--silver)}
-.rp-h{font-size:14px;font-weight:600;letter-spacing:.06em;margin:34px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.rp-list{font-size:14px;line-height:1.9;color:var(--mist);padding-left:20px}
-.rp-list li{margin-bottom:7px}
+.rp-name{font-family:var(--black);font-weight:900;font-size:clamp(40px,7vw,68px);letter-spacing:-.03em;line-height:1;margin:26px 0 0}
+.rp-name small{font-family:var(--sans);font-size:13px;font-weight:400;color:var(--mist);letter-spacing:.18em;margin-left:14px}
+.rp-meta{font-size:13px;color:var(--mist);margin-top:12px}
+.rp-h{font-size:13px;font-weight:600;letter-spacing:.1em;margin:32px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);color:var(--silver)}
+.rp-h span{color:var(--dim);font-size:11px;font-weight:400;letter-spacing:.18em;margin-left:8px}
+.rp-row{display:flex;justify-content:space-between;gap:4px 16px;align-items:baseline;flex-wrap:wrap}
+.rp-row .t{min-width:0}
+.rp-row .t{font-size:14px}
+.rp-row .time{font-size:12px;color:var(--dim);white-space:nowrap;letter-spacing:.04em}
+.rp-sub{font-size:12px;color:var(--mist);margin-top:3px}
+.rp-bullets{font-size:13px;color:var(--mist);line-height:1.85;padding-left:18px;margin-top:8px}
+.rp-bullets li{margin-bottom:4px}
+.rp-award{font-size:14px;line-height:1.9;overflow-wrap:break-word}
+.rp-award b{color:var(--silver);font-weight:600}
+.rp-block+.rp-block{margin-top:18px}
 .rp-tags{display:flex;flex-wrap:wrap;gap:8px}
 .rp-tags span{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:7px 13px;color:var(--mist)}
-.rp-contact{font-size:14px;line-height:2;color:var(--mist)}
+.rp-contact{font-size:13px;line-height:2;color:var(--mist)}
 .rp-contact b{color:var(--silver);font-weight:400}
 
 @media(max-width:720px){
@@ -188,6 +193,8 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
   .contact-row .ck{grid-column:1/-1;font-size:11px}
   .contact-row .cv{font-size:clamp(16px,5vw,22px)}
   .hero .mega .ghost{-webkit-text-stroke-width:1.4px}
+  .rp-row{flex-direction:column;gap:3px}
+  .rp-name small{display:block;margin:8px 0 0}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -319,27 +326,47 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
 <div class="overlay" id="resumeOv">
   <button class="close" aria-label="关闭">×</button>
   <div class="wrap"><div class="resumePanel">
-    <div class="rp-head"><span>A SHEET OF PAPER / RESUME</span><span>2026</span></div>
-    <h2 class="rp-title">我的简历</h2>
+    <div class="rp-head"><span>CURRICULUM VITAE　/　个人简历</span><span>2026</span></div>
     <div class="rp-name">段佳慧<small>DUAN JIAHUI</small></div>
-    <div class="rp-school">西北大学　新闻传播学院　智能传播专业　2025 级本科</div>
-    <p class="rp-intro">我是段佳慧，智能传播专业在读，做过实地跟车调研和数据新闻。关注儿童权益、性别平等和城市里那些容易被忽略的人——我想让数据替他们说话。做事细致，线上协作响应快，愿意从资料整理做起。</p>
-    <div class="rp-stats">
-      <div class="stat"><b>01</b><span>全国一等奖</span></div>
-      <div class="stat"><b>05</b><span>条调研线路</span></div>
-      <div class="stat"><b>05</b><span>件在线作品</span></div>
+    <div class="rp-meta">西北大学　新闻传播学院　智能传播专业　2025 级本科　·　786206703@qq.com</div>
+
+    <div class="rp-h">教育背景 <span>EDUCATION</span></div>
+    <div class="rp-row">
+      <span class="t">西北大学 · 新闻传播学院 · 智能传播专业 · 本科在读</span>
+      <span class="time">2025.09 — 至今</span>
     </div>
-    <div class="rp-h">我正在做</div>
-    <ul class="rp-list">
-      <li>把五条线路的跟车记录做成手机上能看的数据新闻</li>
-      <li>用 ECharts / SVG 写不依赖外部库的交互图表</li>
-      <li>给公众号做图文排版和信息长图</li>
-      <li>关注儿童权益、性别平等与城市公共生活</li>
-    </ul>
-    <div class="rp-h">我会的工具</div>
-    <div class="rp-tags"><span>HTML / CSS / JavaScript</span><span>ECharts</span><span>SVG</span><span>Canva</span><span>剪映</span><span>公众号排版</span><span>Word / Excel / PPT</span><span>CET-4</span></div>
-    <div class="rp-h">联系我</div>
-    <div class="rp-contact">邮箱　<b>786206703@qq.com</b></div>
+
+    <div class="rp-h">荣誉奖项 <span>AWARDS</span></div>
+    <div class="rp-award">全国一等奖　——　数据新闻作品《四站之遥 · 西安老年人出行调查》</div>
+
+    <div class="rp-h">项目与实践 <span>EXPERIENCE</span></div>
+    <div class="rp-block">
+      <div class="rp-row">
+        <span class="t">数据新闻《四站之遥》· 西安老年人出行调查</span>
+        <span class="time">获全国一等奖</span>
+      </div>
+      <div class="rp-sub">调研与制作</div>
+      <ul class="rp-bullets">
+        <li>实地跟车调研五条线路（地铁 2 号线、1 号线，公交 600 路、4 路、193 路），采集老年乘客与总客流实测数据</li>
+        <li>独立完成数据清洗、交互图表与网页呈现，作品获全国一等奖</li>
+      </ul>
+    </div>
+    <div class="rp-block">
+      <div class="rp-row">
+        <span class="t">新媒体交互设计课程作品集 · 5 件交互作品</span>
+        <span class="time">2026</span>
+      </div>
+      <div class="rp-sub">设计与开发</div>
+      <ul class="rp-bullets">
+        <li>独立设计开发成五个在线作品，涵盖 3D 传播实验、新闻档案、个人博客与名著介绍视频</li>
+      </ul>
+    </div>
+
+    <div class="rp-h">技能 <span>SKILLS</span></div>
+    <div class="rp-tags"><span>HTML / CSS / JavaScript</span><span>ECharts</span><span>SVG</span><span>数据新闻 / 信息图表</span><span>Canva</span><span>剪映</span><span>公众号排版</span><span>Word / Excel / PPT</span><span>CET-4</span></div>
+
+    <div class="rp-h">联系 <span>CONTACT</span></div>
+    <div class="rp-contact">邮箱　<b>786206703@qq.com</b>　·　GitHub　<b>github.com/Duanjhuii1110</b>　·　西安 · 西北大学</div>
   </div></div>
 </div>
 
