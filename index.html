@@ -12,7 +12,7 @@
 <style>
 :root{
   --bg:#191B1D; --bg2:#202326; --card:#232629;
-  --silver:#E6E8E9; --mist:#A8ADB2; --dim:#6E7479; --line:#3A3E42;
+  --silver:#E6E8E9; --mist:#A8ADB2; --dim:#8C9297; --line:#3A3E42;
   --sans:'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei',sans-serif;
   --black:'Arial Black','Helvetica Neue',Arial,sans-serif;
 }
@@ -20,6 +20,7 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--silver);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--silver);outline-offset:3px;border-radius:4px}
 img{display:block}
 
 /* intro */
@@ -125,7 +126,8 @@ header .gh-btn:hover b{transform:translate(2px,-2px)}
 .car-ctrl .arw{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--silver);font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s}
 .car-ctrl .arw:hover{background:var(--silver);color:var(--bg);border-color:var(--silver)}
 .car-ctrl .dots{display:flex;gap:9px;align-items:center}
-.car-ctrl .dot{width:7px;height:7px;padding:0;border:none;border-radius:5px;background:var(--dim);cursor:pointer;transition:width .35s,background .35s}
+.car-ctrl .dot{width:9px;height:9px;padding:0;border:none;border-radius:5px;background:var(--dim);cursor:pointer;transition:width .35s,background .35s;position:relative;touch-action:manipulation}
+.car-ctrl .dot::after{content:'';position:absolute;inset:-12px;border-radius:50%}
 .car-ctrl .dot.on{width:24px;background:var(--silver)}
 .car-hint{text-align:center;font-size:11px;letter-spacing:.16em;color:var(--dim);margin-top:16px}
 .car-replay-wrap{text-align:center;margin-top:10px}
@@ -216,6 +218,9 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
   header .hdr-right{gap:0}
   header .gh-btn{padding:8px 13px;font-size:12px}
   header .logo small{display:none}
+  .band-in{flex-direction:column;align-items:flex-start;gap:10px}
+  .band-in .t{font-size:clamp(32px,9vw,52px);line-height:1.05;word-break:break-word}
+  .band-in .n{font-size:11px}
   .resume-box{grid-template-columns:1fr}
   .detail{grid-template-columns:1fr}
   .stats{gap:8px}
@@ -232,6 +237,21 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
   .rcv .rp-row .t{font-size:13px}
   .rp-row{flex-direction:column;gap:3px}
   .rp-name small{display:block;margin:8px 0 0}
+}
+@media(max-height:620px){
+  .hero{padding-top:78px;padding-bottom:26px}
+  .hero .kicker{margin-bottom:12px}
+  .hero .mega{font-size:clamp(56px,13vw,120px)}
+  .hero .sub{margin-top:14px}
+  .hero-rcard{top:56%}
+  .rcard-face{width:clamp(260px,28vw,340px);padding:18px 18px}
+  .rcard-face .rav{width:50px;height:50px;font-size:20px}
+  .rcard-face .rdsc{margin:10px 0;font-size:12px;line-height:1.6}
+  .rcard-face .rmore{margin-top:10px;padding-top:10px}
+  .rcv{max-height:86vh;padding:22px 24px}
+  .stage{height:clamp(220px,46vh,400px)}
+  .works{padding-top:18px;padding-bottom:22px}
+  .car-hint,.car-replay-wrap{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -308,7 +328,7 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
         <div class="rp-block">
           <div class="rp-row"><span class="t">新媒体交互设计课程作品集 · 5 件交互作品</span><span class="time">2026</span></div>
           <div class="rp-sub">设计与开发</div>
-          <ul class="rp-bullets"><li>独立设计开发成五个在线作品，涵盖 3D 传播实验、新闻档案、个人博客与名著介绍视频</li></ul>
+          <ul class="rp-bullets"><li>独立设计并开发了五个在线作品，涵盖 3D 传播实验、新闻档案、个人博客与名著介绍视频</li></ul>
         </div>
         <div class="rp-h">技能 <span>SKILLS</span></div>
         <div class="rp-tags"><span>HTML / CSS / JavaScript</span><span>ECharts</span><span>SVG</span><span>数据新闻 / 信息图表</span><span>Canva</span><span>剪映</span><span>公众号排版</span><span>Word / Excel / PPT</span><span>CET-4</span></div>
@@ -435,7 +455,7 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
       </div>
       <div class="rp-sub">设计与开发</div>
       <ul class="rp-bullets">
-        <li>独立设计开发成五个在线作品，涵盖 3D 传播实验、新闻档案、个人博客与名著介绍视频</li>
+        <li>独立设计并开发了五个在线作品，涵盖 3D 传播实验、新闻档案、个人博客与名著介绍视频</li>
       </ul>
     </div>
 
@@ -452,7 +472,7 @@ const WORKS=[
  {n:'01',cn:'老人与海 · 名著介绍视频',en:'The Old Man and the Sea',meta:'AI 创作 · 68 秒 · 8 段分镜 · 2026',
   desc:'基于海明威原著，用 AI 工具完成从剧本到成片的全流程。拆解 8 个剧情分镜，逐段生成画面、旁白与提示词，最终合成一条 68 秒的名著讲解短片——讲的是一个"不肯认输的老人"。',
   tags:['AI 视频','名著解读','剪映'],img:'assets/work1.jpg',url:'https://duanjhuii1110.github.io/2025106079%E6%AE%B5%E4%BD%B3%E6%85%A7/Assignment1/'},
- {n:'02',cn:'放映手册 · 个人电影博客',en:"DUANJIHUI'S PROGRAM",meta:'网页设计 · Astro · GitHub Pages · 2026',
+ {n:'02',cn:'放映手册 · 个人电影博客',en:"DUANJIHUI'S FILM JOURNAL",meta:'网页设计 · Astro · GitHub Pages · 2026',
   desc:'一个场刊风格的个人电影博客。米白纸面、电影红点缀，六部片做成 3D 立体海报墙，点开即读解说。整站由 Astro 搭建、GitHub Pages 部署，文章用 Markdown 写。',
   tags:['网页设计','Astro','场刊视觉'],img:'assets/work2.png',url:'https://duanjhuii1110.github.io/Assignment2/'},
  {n:'03',cn:'沉默的螺旋 · 意见气候广场',en:'The Spiral of Silence',meta:'交互设计 · 传播理论 · Three.js · 2026',
