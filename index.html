@@ -107,21 +107,21 @@ header .gh-btn:hover b{transform:translate(2px,-2px)}
 .band-in .t{font-family:var(--black);font-weight:900;font-size:clamp(38px,7.5vw,110px);letter-spacing:-.03em;line-height:1}
 .band-in .n{font-size:12px;letter-spacing:.28em;color:var(--dim)}
 
-/* works carousel — vertical poster coverflow */
+/* works carousel — 3D standing ring */
 #works{min-height:100svh;display:flex;flex-direction:column}
 .works{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,4vh,48px) 0 clamp(30px,5vh,64px)}
-.stage{position:relative;height:560px;perspective:1700px;perspective-origin:50% 42%;overflow:hidden}
-.stage::after{content:'';position:absolute;left:16%;right:16%;bottom:4%;height:34px;background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 72%);pointer-events:none;z-index:0}
-.carousel{position:absolute;inset:0;transform-style:preserve-3d}
-.c-card{position:absolute;top:48%;left:50%;width:244px;cursor:pointer;background:transparent;transition:transform .68s cubic-bezier(.22,.61,.36,1),opacity .68s,filter .68s;will-change:transform}
-.c-card.intro-play{transition:transform 1.25s cubic-bezier(.16,1.02,.3,1),opacity .85s ease-out,filter .85s ease-out}
+.stage{position:relative;height:clamp(430px,64vh,640px);perspective:1500px;perspective-origin:50% 42%;overflow:hidden}
+.stage::after{content:'';position:absolute;left:12%;right:12%;bottom:3%;height:38px;background:radial-gradient(ellipse,rgba(0,0,0,.62),transparent 72%);pointer-events:none;z-index:0}
+.carousel{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.22,.61,.36,1)}
+.c-card{position:absolute;left:0;top:0;width:clamp(198px,20vw,244px);cursor:pointer;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.22,.61,.36,1),opacity .9s,filter .9s;will-change:transform}
+.c-card.intro-play{transition:transform 1.45s cubic-bezier(.16,1.02,.3,1),opacity .9s ease-out,filter .9s ease-out}
 .c-card.no-trans{transition:none!important}
-.c-poster{position:relative;width:100%;aspect-ratio:600/800;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 26px 60px rgba(0,0,0,.55);transition:border-color .3s,box-shadow .3s}
-.c-poster::after{content:'';position:absolute;top:0;right:0;bottom:0;width:12px;background:linear-gradient(90deg,rgba(255,255,255,.06),rgba(0,0,0,.45));border-left:1px solid rgba(230,232,233,.12);pointer-events:none}
-.c-poster img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.c-poster{position:relative;width:100%;aspect-ratio:600/800;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 22px 54px rgba(0,0,0,.58);transition:border-color .3s,box-shadow .3s}
+.c-poster::after{content:'';position:absolute;top:0;right:0;bottom:0;width:13px;background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(0,0,0,.5));border-left:1px solid rgba(230,232,233,.14);pointer-events:none}
+.c-poster img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
 .c-card .go{position:absolute;top:13px;right:13px;width:32px;height:32px;border:1px solid rgba(230,232,233,.65);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;opacity:0;transform:translate(-6px,6px);transition:.4s;background:rgba(10,11,12,.35)}
 .c-card.active .go{opacity:1;transform:none}
-.c-card.active .c-poster{border-color:rgba(230,232,233,.6);box-shadow:0 30px 70px rgba(0,0,0,.62)}
+.c-card.active .c-poster{border-color:rgba(230,232,233,.6);box-shadow:0 30px 74px rgba(0,0,0,.65)}
 .c-name{text-align:center;font-size:12px;letter-spacing:.02em;color:var(--mist);margin-top:14px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px;transition:color .3s}
 .c-card.active .c-name{color:var(--silver)}
 .c-count{text-align:center;font-size:10px;letter-spacing:.22em;color:var(--dim);margin-top:5px;font-weight:600}
@@ -504,18 +504,25 @@ let active=0, cards=[], dots=[], suppressClick=false;
   d.onclick=()=>go(i-active);
   dotsBox.appendChild(d); dots.push(d);
 });
+const STEP=360/N;
+function ringRadius(){
+  const w=cards[0]?cards[0].offsetWidth:220;
+  return Math.max(185,(w/2)/Math.tan(Math.PI/N)*1.3);
+}
 function placeCard(c,i){
+  const R=ringRadius();
+  c.style.marginLeft=(-c.offsetWidth/2)+'px';
+  c.style.marginTop=(-c.offsetHeight/2)+'px';
+  c.style.transform='rotateY('+(i*STEP)+'deg) translateZ('+R+'px)';
   let o=(i-active+N)%N; if(o>N/2)o-=N;
   const a=Math.abs(o);
-  /* 立起的 3D 弧形海报墙：斜向铺开 + 绕竖轴大幅转向 + 俯视倾角 + 纵深 */
-  const focus=a===0?'1.08':(1-a*0.02);
-  c.style.transform='translate(-50%,-50%) translateX('+(o*92)+'%) translateY('+(-o*30)+'px) translateZ('+(-a*a*64)+'px) rotateY('+(o*-30)+'deg) rotateX(-7deg) rotate('+(o*3)+'deg) scale('+focus+')';
   c.style.zIndex=String(20-a);
-  c.style.opacity=a===0?'1':a===1?'.96':a===2?'.88':'.8';
-  c.style.filter=a===0?'none':a===1?'brightness(.97)':a===2?'brightness(.9)':'brightness(.82)';
+  c.style.opacity=a===0?'1':a===1?'.92':a===2?'.78':'.66';
+  c.style.filter=a===0?'none':a===1?'brightness(.92)':a===2?'brightness(.8)':'brightness(.7)';
   c.classList.toggle('active',i===active);
 }
 function render(){
+  carousel.style.transform='rotateX(-9deg) rotateY('+(-active*STEP)+'deg)';
   cards.forEach((c,i)=>placeCard(c,i));
   dots.forEach((d,i)=>d.classList.toggle('on',i===active));
 }
@@ -523,13 +530,16 @@ function go(step){active=(active+step+N)%N;render()}
 document.getElementById('carPrev').onclick=()=>go(-1);
 document.getElementById('carNext').onclick=()=>go(1);
 render();
+window.addEventListener('resize',()=>render());
 
 /* 入场旋转动画：卡片从远处翻转、错峰立起归位成弧形 */
 const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function scatterCard(c,i){
   const dir=i%2?1:-1;
   const far=(i-(N-1)/2);
-  c.style.transform='translate(-50%,-50%) translate('+(far*140)+'px,'+(dir*120)+'vh) translateZ('+(-1100-i*90)+'px) rotateX('+(dir*82)+'deg) rotateY('+(far*95)+'deg) rotate('+(dir*40)+'deg) scale(.32)';
+  c.style.marginLeft=(-c.offsetWidth/2)+'px';
+  c.style.marginTop=(-c.offsetHeight/2)+'px';
+  c.style.transform='translate3d('+(far*150)+'px,'+(dir*70)+'vh,-1150px) rotateX('+(dir*84)+'deg) rotateY('+(far*120)+'deg) rotate('+(dir*46)+'deg) scale(.28)';
   c.style.zIndex=String(10+i);
   c.style.opacity='0';
   c.style.filter='brightness(1.8)';
