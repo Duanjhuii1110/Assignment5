@@ -551,24 +551,31 @@ function playWorksIntro(){
   const startR=Math.max(58,targetR*0.34);   /* 收紧的小圆柱半径 */
   const fastTurn=540;                        /* 第一段：收紧快转 1.5 圈 */
   const slowTurn=180;                        /* 第二段：撑开时慢转半圈 */
-  const split=0.4;                           /* 前 40% 只猛转、不撑开 */
-  const smallScale=0.7;                      /* 收紧时卡片缩小到此比例 */
-  const dur=2600;
+  const splitSpin=0.4;                       /* 前 40%：收紧猛转 */
+  const splitGrow=0.78;                      /* 40%~78%：慢转撑开；78% 后旋转停稳才放大卡片 */
+  const smallScale=0.7;                      /* 旋转阶段卡片缩小到此比例 */
+  const dur=3000;
   cards.forEach(c=>c.classList.add('no-trans'));
   carousel.classList.add('no-trans');
   const t0=performance.now();
   function step(now){
     const p=Math.min(1,(now-t0)/dur);
-    if(p<=split){
+    if(p<=splitSpin){
       /* 第一段：半径收紧、卡片缩小，快速匀速转 */
-      spin=fastTurn*(p/split);
+      spin=fastTurn*(p/splitSpin);
       ringR=startR;
       cardScale=smallScale;
-    }else{
-      /* 第二段：转速放慢停稳，半径撑开、卡片放大回弹 */
-      const q=(p-split)/(1-split);
+    }else if(p<=splitGrow){
+      /* 第二段：转速放慢停稳，半径撑开，但卡片仍保持缩小 */
+      const q=(p-splitSpin)/(splitGrow-splitSpin);
       spin=fastTurn+slowTurn*easeOutCubic(q);
       ringR=startR+(targetR-startR)*easeInOut(q);
+      cardScale=smallScale;
+    }else{
+      /* 第三段：旋转已停、环已撑开，这时卡片才放大回弹 */
+      const q=(p-splitGrow)/(1-splitGrow);
+      spin=fastTurn+slowTurn;
+      ringR=targetR;
       cardScale=smallScale+(1-smallScale)*easeOutBack(q);
     }
     render();
