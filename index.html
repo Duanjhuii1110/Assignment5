@@ -113,6 +113,7 @@ header .gh-btn:hover b{transform:translate(2px,-2px)}
 .stage{position:relative;height:clamp(430px,64vh,640px);perspective:1500px;perspective-origin:50% 42%;overflow:hidden}
 .stage::after{content:'';position:absolute;left:12%;right:12%;bottom:3%;height:38px;background:radial-gradient(ellipse,rgba(0,0,0,.62),transparent 72%);pointer-events:none;z-index:0}
 .carousel{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.22,.61,.36,1)}
+.carousel.no-trans{transition:none!important}
 .c-card{position:absolute;left:0;top:0;width:clamp(198px,20vw,244px);cursor:pointer;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.22,.61,.36,1),opacity .9s,filter .9s;will-change:transform}
 .c-card.intro-play{transition:transform 1.45s cubic-bezier(.16,1.02,.3,1),opacity .9s ease-out,filter .9s ease-out}
 .c-card.no-trans{transition:none!important}
@@ -505,12 +506,14 @@ let active=0, cards=[], dots=[], suppressClick=false;
   dotsBox.appendChild(d); dots.push(d);
 });
 const STEP=360/N;
+let spin=0;          /* 绕圆柱的累计旋转角（度） */
+let ringR=null;      /* 当前圆柱半径，入场时从收紧值逐帧撑开 */
 function ringRadius(){
   const w=cards[0]?cards[0].offsetWidth:220;
   return Math.max(185,(w/2)/Math.tan(Math.PI/N)*1.3);
 }
 function placeCard(c,i){
-  const R=ringRadius();
+  const R=(ringR==null?ringRadius():ringR);
   c.style.marginLeft=(-c.offsetWidth/2)+'px';
   c.style.marginTop=(-c.offsetHeight/2)+'px';
   c.style.transform='rotateY('+(i*STEP)+'deg) translateZ('+R+'px)';
@@ -522,52 +525,48 @@ function placeCard(c,i){
   c.classList.toggle('active',i===active);
 }
 function render(){
-  carousel.style.transform='rotateX(-9deg) rotateY('+(-active*STEP)+'deg)';
+  carousel.style.transform='rotateX(-9deg) rotateY('+(spin-active*STEP)+'deg)';
   cards.forEach((c,i)=>placeCard(c,i));
   dots.forEach((d,i)=>d.classList.toggle('on',i===active));
 }
-/* 开场自动旋转：入场落位后整圈自转一圈回到起点，用户一操作立即停下 */
-let autoTimer=null,autoCount=0;
-function stopAutoSpin(){if(autoTimer){clearInterval(autoTimer);autoTimer=null;autoCount=0}}
-function startAutoSpin(){
-  if(reduceMotion||autoTimer)return;
-  autoCount=0;
-  autoTimer=setInterval(()=>{
-    go(1,true);
-    if(++autoCount>=N)stopAutoSpin();
-  },1500);
-}
-function go(step,auto){if(!auto)stopAutoSpin();active=(active+step+N)%N;render()}
+function go(step){active=(active+step+N)%N;render()}
 document.getElementById('carPrev').onclick=()=>go(-1);
 document.getElementById('carNext').onclick=()=>go(1);
 render();
-window.addEventListener('resize',()=>render());
+window.addEventListener('resize',()=>{ringR=null;render()});
 
-/* 入场旋转动画：卡片从远处翻转、错峰立起归位成弧形 */
+/* 入场：收紧的小圆柱一边绕轴转、一边逐帧撑开成完整环形 */
 const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function scatterCard(c,i){
-  const dir=i%2?1:-1;
-  const far=(i-(N-1)/2);
-  c.style.marginLeft=(-c.offsetWidth/2)+'px';
-  c.style.marginTop=(-c.offsetHeight/2)+'px';
-  c.style.transform='translate3d('+(far*150)+'px,'+(dir*70)+'vh,-1150px) rotateX('+(dir*84)+'deg) rotateY('+(far*120)+'deg) rotate('+(dir*46)+'deg) scale(.28)';
-  c.style.zIndex=String(10+i);
-  c.style.opacity='0';
-  c.style.filter='brightness(1.8)';
-}
+const easeInOut=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 let introPlayed=false;
 function playWorksIntro(){
   if(introPlayed)return;
   introPlayed=true;
   if(reduceMotion)return;
   suppressClick=true;
-  cards.forEach((c,i)=>{c.classList.add('no-trans');scatterCard(c,i)});
-  void carousel.offsetWidth;
-  cards.forEach((c,i)=>c.classList.add('intro-play'));
-  cards.forEach((c,i)=>{
-    setTimeout(()=>{c.classList.remove('no-trans');placeCard(c,i)},90+i*130);
-  });
-  setTimeout(()=>{suppressClick=false;cards.forEach(c=>c.classList.remove('intro-play'));startAutoSpin()},90+(N-1)*130+1300);
+  const targetR=ringRadius();
+  const startR=Math.max(58,targetR*0.34);   /* 收紧的小圆柱半径 */
+  const turn=720;                            /* 绕圆柱转两圈 */
+  const dur=2600;
+  cards.forEach(c=>c.classList.add('no-trans'));
+  carousel.classList.add('no-trans');
+  const t0=performance.now();
+  function step(now){
+    const p=Math.min(1,(now-t0)/dur);
+    const e=easeInOut(p);
+    spin=turn*e;
+    ringR=startR+(targetR-startR)*e;
+    render();
+    if(p<1){requestAnimationFrame(step)}
+    else{
+      spin=turn%360; ringR=null;
+      cards.forEach(c=>c.classList.remove('no-trans'));
+      carousel.classList.remove('no-trans');
+      suppressClick=false;
+      render();
+    }
+  }
+  requestAnimationFrame(step);
 }
 const worksSec=document.getElementById('works');
 if(worksSec&&!reduceMotion){
@@ -580,7 +579,6 @@ if(worksSec&&!reduceMotion){
 const detailOv=document.getElementById('detailOv');
 const resumeOv=document.getElementById('resumeOv');
 function openDetail(i){
-  stopAutoSpin();
   const w=WORKS[i];
   document.getElementById('dImg').src=w.img;
   document.getElementById('dNum').textContent=w.n;
