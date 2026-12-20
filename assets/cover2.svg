@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21262c"/><stop offset="1" stop-color="#12161a"/></linearGradient>
+</defs>
+<rect width="600" height="800" fill="url(#bg)"/>
+<text x="42" y="62" fill="#8C9297" font-size="15" font-family="Helvetica Neue,Arial,PingFang SC,sans-serif" letter-spacing="5">PORTFOLIO / 2026</text>
+<text x="558" y="66" text-anchor="end" fill="#E6E8E9" font-size="20" font-weight="900" font-family="Arial Black,Helvetica Neue,Arial,sans-serif">02</text>
+<line x1="42" y1="84" x2="558" y2="84" stroke="#3A3E42" stroke-width="1"/>
+<g><rect x="110" y="205" width="380" height="260" rx="8" fill="none" stroke="#c8352b" stroke-width="2"/><rect x="126" y="218" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="126" y="446" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="170" y="218" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="170" y="446" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="214" y="218" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="214" y="446" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="258" y="218" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="258" y="446" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="302" y="218" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="302" y="446" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="346" y="218" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="346" y="446" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="390" y="218" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="390" y="446" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="434" y="218" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="434" y="446" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="478" y="218" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="478" y="446" width="20" height="16" rx="2" fill="#c8352b" opacity="0.7"/><rect x="152" y="246" width="296" height="178" rx="3" fill="#c8352b" opacity="0.15"/>
+<text x="300" y="330" text-anchor="middle" fill="#f0e2cf" font-size="42" font-family="Arial Black,Helvetica Neue,Arial,sans-serif" letter-spacing="3">CINEMA</text>
+<text x="300" y="368" text-anchor="middle" fill="#c8352b" font-size="15" font-family="Helvetica Neue,Arial,PingFang SC,sans-serif" letter-spacing="6">FILM JOURNAL</text>
+</g>
+<text x="40" y="566" fill="#E6E8E9" font-size="64" font-weight="900" font-family="Arial Black,Helvetica Neue,Arial,sans-serif" letter-spacing="-1">放映手册</text>
+<text x="42" y="606" fill="#A8ADB2" font-size="19" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" letter-spacing="1">个人电影博客</text>
+<text x="42" y="690" fill="#8C9297" font-size="14" font-family="Helvetica Neue,Arial,PingFang SC,sans-serif" letter-spacing="3">DUANJIHUI'S FILM JOURNAL</text>
+<text x="42" y="722" fill="#c8352b" font-size="14" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" letter-spacing="1">网页设计 · Astro</text>
+</svg>
