@@ -129,9 +129,6 @@ header .gh-btn:hover b{transform:translate(2px,-2px)}
 .car-ctrl .dot::after{content:'';position:absolute;inset:-12px;border-radius:50%}
 .car-ctrl .dot.on{width:24px;background:var(--silver)}
 .car-hint{text-align:center;font-size:11px;letter-spacing:.16em;color:var(--dim);margin-top:16px}
-.car-replay-wrap{text-align:center;margin-top:10px}
-.car-replay{background:none;border:1px solid var(--line);color:var(--mist);font-size:10px;letter-spacing:.16em;padding:7px 16px;border-radius:20px;cursor:pointer;transition:.25s}
-.car-replay:hover{color:var(--silver);border-color:var(--silver)}
 
 /* resume section */
 .resume{padding:0 clamp(20px,5vw,80px) clamp(70px,11vh,130px)}
@@ -250,7 +247,7 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
   .rcv{max-height:86vh;padding:22px 24px}
   .stage{height:clamp(220px,46vh,400px)}
   .works{padding-top:18px;padding-bottom:22px}
-  .car-hint,.car-replay-wrap{margin-top:8px}
+  .car-hint{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -371,7 +368,6 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
       <div class="stage"><div class="carousel" id="carousel"></div></div>
       <div class="car-ctrl"><button class="arw" id="carPrev" aria-label="上一个作品">←</button><div class="dots" id="carDots"></div><button class="arw" id="carNext" aria-label="下一个作品">→</button></div>
       <div class="car-hint">← → 切换 · 点中间卡片查看详情 · 可左右拖动</div>
-      <div class="car-replay-wrap"><button class="car-replay" id="carReplay" aria-label="重播散开聚拢动效">↻　重播散开动效</button></div>
     </div>
   </section>
 
@@ -488,13 +484,13 @@ const WORKS=[
 const carousel=document.getElementById('carousel');
 const dotsBox=document.getElementById('carDots');
 const N=WORKS.length;
-let active=0, cards=[], dots=[], suppressClick=false, bursting=false;
+let active=0, cards=[], dots=[], suppressClick=false;
  WORKS.forEach((w,i)=>{
   const c=document.createElement('div');
   c.className='c-card';
   const cover=w.cover||w.img;
   c.innerHTML='<div class="c-poster"><img src="'+cover+'" alt="'+w.cn+'" loading="lazy"><span class="go">↗</span></div><div class="c-name">'+w.cn+'</div>';
-  c.addEventListener('click',()=>{ if(suppressClick||bursting)return; if(i===active){openDetail(i)}else{go(i-active)} });
+  c.addEventListener('click',()=>{ if(suppressClick)return; if(i===active){openDetail(i)}else{go(i-active)} });
   carousel.appendChild(c); cards.push(c);
   const d=document.createElement('button');
   d.className='dot'; d.setAttribute('aria-label','第'+(i+1)+'件作品');
@@ -517,45 +513,6 @@ function go(step){active=(active+step+N)%N;render()}
 document.getElementById('carPrev').onclick=()=>go(-1);
 document.getElementById('carNext').onclick=()=>go(1);
 render();
-
-/* 散开—聚拢动效：卡片先飞散成一片，再收拢成扇形 */
-const SCATTER=[
-  {x:-30,y:-12,r:-19,s:.78},{x:27,y:-16,r:15,s:.74},
-  {x:-2,y:4,r:-5,s:.9},{x:-26,y:15,r:17,s:.76},{x:31,y:10,r:-14,s:.73}
-];
-let burstTimer=null;
-function scatterOut(){
-  bursting=true;
-  cards.forEach((c,i)=>{
-    const p=SCATTER[i%SCATTER.length];
-    c.style.transform='translate(-50%,-50%) translate('+p.x+'vw,'+p.y+'vh) translateZ(0) rotate('+p.r+'deg) scale('+p.s+')';
-    c.style.zIndex=String(10+i);
-    c.style.opacity='1';
-    c.style.filter='brightness(1.05)';
-    c.classList.remove('active');
-  });
-  dots.forEach(d=>d.classList.remove('on'));
-}
-function burst(){
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  clearTimeout(burstTimer);
-  scatterOut();
-  burstTimer=setTimeout(()=>{bursting=false;render()},1050);
-}
-document.getElementById('carReplay').onclick=burst;
-/* 首次滚到作品区自动播放一次散开聚拢 */
-const worksSec=document.getElementById('works');
-let introPlayed=false;
-const wio=new IntersectionObserver(es=>{
-  es.forEach(e=>{
-    if(e.isIntersecting&&!introPlayed){
-      introPlayed=true;
-      setTimeout(burst,180);
-      wio.disconnect();
-    }
-  })
-},{threshold:.42});
-if(worksSec)wio.observe(worksSec);
 
 const detailOv=document.getElementById('detailOv');
 const resumeOv=document.getElementById('resumeOv');
