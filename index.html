@@ -505,11 +505,12 @@ function render(){
   cards.forEach((c,i)=>{
     let o=(i-active+N)%N; if(o>N/2)o-=N;
     const a=Math.abs(o);
-    /* liquid 扇形：Z轴旋转摊开 + 下凹弧线 + 紧密排列 */
-    c.style.transform='translate(-50%,-50%) translateX('+(o*55)+'%) translateY('+(a*a*26)+'px) translateZ('+(-a*40)+'px) rotate('+(o*6)+'deg) scale('+(1-a*0.04)+')';
+    /* liquid 海报墙：紧密并排 + 正面朝向 + 轻微扇形，每张都清晰明亮 */
+    const focus=a===0?'1.05':(1-a*0.02);
+    c.style.transform='translate(-50%,-50%) translateX('+(o*100)+'%) translateY('+(a*a*8)+'px) translateZ('+(-a*14)+'px) rotate('+(o*4)+'deg) scale('+focus+')';
     c.style.zIndex=String(20-a);
-    c.style.opacity=a===0?'1':a===1?'.92':a===2?'.7':'.5';
-    c.style.filter=a===0?'none':a===1?'brightness(.94)':a===2?'brightness(.78)':'brightness(.6)';
+    c.style.opacity=a===0?'1':a===1?'.97':a===2?'.92':'.85';
+    c.style.filter=a===0?'none':a===1?'brightness(.99)':a===2?'brightness(.95)':'brightness(.9)';
     c.classList.toggle('active',i===active);
   });
   dots.forEach((d,i)=>d.classList.toggle('on',i===active));
