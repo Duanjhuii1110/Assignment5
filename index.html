@@ -535,9 +535,10 @@ document.getElementById('carNext').onclick=()=>go(1);
 render();
 window.addEventListener('resize',()=>{ringR=null;render()});
 
-/* 入场：收紧的小圆柱一边绕轴转、一边逐帧撑开成完整环形 */
+/* 入场：先收紧猛转几圈，再放慢转速、逐渐撑开成完整环形 */
 const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const easeInOut=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const easeOutCubic=t=>1-Math.pow(1-t,3);
 let introPlayed=false;
 function playWorksIntro(){
   if(introPlayed)return;
@@ -546,20 +547,29 @@ function playWorksIntro(){
   suppressClick=true;
   const targetR=ringRadius();
   const startR=Math.max(58,targetR*0.34);   /* 收紧的小圆柱半径 */
-  const turn=720;                            /* 绕圆柱转两圈 */
+  const fastTurn=540;                        /* 第一段：收紧快转 1.5 圈 */
+  const slowTurn=180;                        /* 第二段：撑开时慢转半圈 */
+  const split=0.4;                           /* 前 40% 只猛转、不撑开 */
   const dur=2600;
   cards.forEach(c=>c.classList.add('no-trans'));
   carousel.classList.add('no-trans');
   const t0=performance.now();
   function step(now){
     const p=Math.min(1,(now-t0)/dur);
-    const e=easeInOut(p);
-    spin=turn*e;
-    ringR=startR+(targetR-startR)*e;
+    if(p<=split){
+      /* 第一段：半径保持收紧，快速匀速转 */
+      spin=fastTurn*(p/split);
+      ringR=startR;
+    }else{
+      /* 第二段：转速放慢并停稳，半径这时才撑开 */
+      const q=(p-split)/(1-split);
+      spin=fastTurn+slowTurn*easeOutCubic(q);
+      ringR=startR+(targetR-startR)*easeInOut(q);
+    }
     render();
     if(p<1){requestAnimationFrame(step)}
     else{
-      spin=turn%360; ringR=null;
+      spin=(fastTurn+slowTurn)%360; ringR=null;
       cards.forEach(c=>c.classList.remove('no-trans'));
       carousel.classList.remove('no-trans');
       suppressClick=false;
