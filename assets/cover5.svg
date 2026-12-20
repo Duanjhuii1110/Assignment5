@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21262c"/><stop offset="1" stop-color="#12161a"/></linearGradient>
+</defs>
+<rect width="600" height="800" fill="url(#bg)"/>
+<text x="42" y="62" fill="#8C9297" font-size="15" font-family="Helvetica Neue,Arial,PingFang SC,sans-serif" letter-spacing="5">PORTFOLIO / 2026</text>
+<text x="558" y="66" text-anchor="end" fill="#E6E8E9" font-size="20" font-weight="900" font-family="Arial Black,Helvetica Neue,Arial,sans-serif">05</text>
+<line x1="42" y1="84" x2="558" y2="84" stroke="#3A3E42" stroke-width="1"/>
+<g><path d="M66,452 L168,378 L268,418 L368,348 L534,388" fill="none" stroke="#2f8f9d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="66" cy="452" r="10" fill="#2f8f9d"/><circle cx="168" cy="378" r="10" fill="#2f8f9d"/><circle cx="268" cy="418" r="10" fill="#2f8f9d"/><circle cx="368" cy="348" r="10" fill="#2f8f9d"/><circle cx="534" cy="388" r="10" fill="#2f8f9d"/><circle cx="268" cy="418" r="19" fill="none" stroke="#2f8f9d" stroke-width="2" opacity="0.5"/>
+</g>
+<text x="40" y="566" fill="#E6E8E9" font-size="64" font-weight="900" font-family="Arial Black,Helvetica Neue,Arial,sans-serif" letter-spacing="-1">四站之遥</text>
+<text x="42" y="606" fill="#A8ADB2" font-size="19" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" letter-spacing="1">老年人出行调查</text>
+<text x="42" y="690" fill="#8C9297" font-size="14" font-family="Helvetica Neue,Arial,PingFang SC,sans-serif" letter-spacing="3">FOUR STOPS AWAY</text>
+<text x="42" y="722" fill="#2f8f9d" font-size="14" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" letter-spacing="1">数据新闻 · 全国一等奖</text>
+</svg>
