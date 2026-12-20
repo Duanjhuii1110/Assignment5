@@ -114,7 +114,7 @@ header .gh-btn:hover b{transform:translate(2px,-2px)}
 .stage::after{content:'';position:absolute;left:12%;right:12%;bottom:3%;height:38px;background:radial-gradient(ellipse,rgba(0,0,0,.62),transparent 72%);pointer-events:none;z-index:0}
 .carousel{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.22,.61,.36,1)}
 .carousel.no-trans{transition:none!important}
-.c-card{position:absolute;left:0;top:0;width:clamp(198px,20vw,244px);cursor:pointer;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.22,.61,.36,1),opacity .9s,filter .9s;will-change:transform}
+.c-card{position:absolute;left:0;top:0;width:clamp(215px,23vw,272px);cursor:pointer;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.22,.61,.36,1),opacity .9s,filter .9s;will-change:transform}
 .c-card.intro-play{transition:transform 1.45s cubic-bezier(.16,1.02,.3,1),opacity .9s ease-out,filter .9s ease-out}
 .c-card.no-trans{transition:none!important}
 .c-poster{position:relative;width:100%;aspect-ratio:600/800;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 22px 54px rgba(0,0,0,.58);transition:border-color .3s,box-shadow .3s}
@@ -508,6 +508,7 @@ let active=0, cards=[], dots=[], suppressClick=false;
 const STEP=360/N;
 let spin=0;          /* 绕圆柱的累计旋转角（度） */
 let ringR=null;      /* 当前圆柱半径，入场时从收紧值逐帧撑开 */
+let cardScale=1;     /* 卡片缩放：收紧时缩小，撑开成型时放大 */
 function ringRadius(){
   const w=cards[0]?cards[0].offsetWidth:220;
   return Math.max(185,(w/2)/Math.tan(Math.PI/N)*1.3);
@@ -516,7 +517,7 @@ function placeCard(c,i){
   const R=(ringR==null?ringRadius():ringR);
   c.style.marginLeft=(-c.offsetWidth/2)+'px';
   c.style.marginTop=(-c.offsetHeight/2)+'px';
-  c.style.transform='rotateY('+(i*STEP)+'deg) translateZ('+R+'px)';
+  c.style.transform='rotateY('+(i*STEP)+'deg) translateZ('+R+'px) scale('+cardScale+')';
   let o=(i-active+N)%N; if(o>N/2)o-=N;
   const a=Math.abs(o);
   c.style.zIndex=String(20-a);
@@ -539,6 +540,7 @@ window.addEventListener('resize',()=>{ringR=null;render()});
 const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const easeInOut=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const easeOutCubic=t=>1-Math.pow(1-t,3);
+const easeOutBack=t=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
 let introPlayed=false;
 function playWorksIntro(){
   if(introPlayed)return;
@@ -550,6 +552,7 @@ function playWorksIntro(){
   const fastTurn=540;                        /* 第一段：收紧快转 1.5 圈 */
   const slowTurn=180;                        /* 第二段：撑开时慢转半圈 */
   const split=0.4;                           /* 前 40% 只猛转、不撑开 */
+  const smallScale=0.7;                      /* 收紧时卡片缩小到此比例 */
   const dur=2600;
   cards.forEach(c=>c.classList.add('no-trans'));
   carousel.classList.add('no-trans');
@@ -557,19 +560,21 @@ function playWorksIntro(){
   function step(now){
     const p=Math.min(1,(now-t0)/dur);
     if(p<=split){
-      /* 第一段：半径保持收紧，快速匀速转 */
+      /* 第一段：半径收紧、卡片缩小，快速匀速转 */
       spin=fastTurn*(p/split);
       ringR=startR;
+      cardScale=smallScale;
     }else{
-      /* 第二段：转速放慢并停稳，半径这时才撑开 */
+      /* 第二段：转速放慢停稳，半径撑开、卡片放大回弹 */
       const q=(p-split)/(1-split);
       spin=fastTurn+slowTurn*easeOutCubic(q);
       ringR=startR+(targetR-startR)*easeInOut(q);
+      cardScale=smallScale+(1-smallScale)*easeOutBack(q);
     }
     render();
     if(p<1){requestAnimationFrame(step)}
     else{
-      spin=(fastTurn+slowTurn)%360; ringR=null;
+      spin=(fastTurn+slowTurn)%360; ringR=null; cardScale=1;
       cards.forEach(c=>c.classList.remove('no-trans'));
       carousel.classList.remove('no-trans');
       suppressClick=false;
