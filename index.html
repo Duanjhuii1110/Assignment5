@@ -110,10 +110,10 @@ header .gh-btn:hover b{transform:translate(2px,-2px)}
 /* works carousel — vertical poster coverflow */
 #works{min-height:100svh;display:flex;flex-direction:column}
 .works{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,4vh,48px) 0 clamp(30px,5vh,64px)}
-.stage{position:relative;height:clamp(420px,68vh,720px);perspective:1700px;perspective-origin:50% 46%;overflow:hidden}
+.stage{position:relative;height:560px;perspective:1700px;perspective-origin:50% 42%;overflow:hidden}
 .stage::after{content:'';position:absolute;left:16%;right:16%;bottom:4%;height:34px;background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 72%);pointer-events:none;z-index:0}
 .carousel{position:absolute;inset:0;transform-style:preserve-3d}
-.c-card{position:absolute;top:50%;left:50%;width:clamp(180px,19vw,280px);cursor:pointer;background:transparent;transition:transform .68s cubic-bezier(.22,.61,.36,1),opacity .68s,filter .68s;will-change:transform}
+.c-card{position:absolute;top:48%;left:50%;width:210px;cursor:pointer;background:transparent;transition:transform .68s cubic-bezier(.22,.61,.36,1),opacity .68s,filter .68s;will-change:transform}
 .c-poster{width:100%;aspect-ratio:600/800;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 26px 60px rgba(0,0,0,.55);transition:border-color .3s,box-shadow .3s}
 .c-poster img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .c-card .go{position:absolute;top:13px;right:13px;width:32px;height:32px;border:1px solid rgba(230,232,233,.65);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;opacity:0;transform:translate(-6px,6px);transition:.4s;background:rgba(10,11,12,.35)}
@@ -121,6 +121,7 @@ header .gh-btn:hover b{transform:translate(2px,-2px)}
 .c-card.active .c-poster{border-color:rgba(230,232,233,.6);box-shadow:0 30px 70px rgba(0,0,0,.62)}
 .c-name{text-align:center;font-size:12px;letter-spacing:.02em;color:var(--mist);margin-top:14px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px;transition:color .3s}
 .c-card.active .c-name{color:var(--silver)}
+.c-count{text-align:center;font-size:10px;letter-spacing:.22em;color:var(--dim);margin-top:5px;font-weight:600}
 .car-ctrl{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:clamp(18px,3vh,30px)}
 .car-ctrl .arw{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--silver);font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s}
 .car-ctrl .arw:hover{background:var(--silver);color:var(--bg);border-color:var(--silver)}
@@ -233,6 +234,8 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
   .rcv .rp-row .t{font-size:13px}
   .rp-row{flex-direction:column;gap:3px}
   .rp-name small{display:block;margin:8px 0 0}
+  .stage{height:clamp(340px,52vh,480px)}
+  .c-card{width:clamp(140px,34vw,190px)}
 }
 @media(max-height:620px){
   .hero{padding-top:78px;padding-bottom:26px}
@@ -245,7 +248,8 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
   .rcard-face .rdsc{margin:10px 0;font-size:12px;line-height:1.6}
   .rcard-face .rmore{margin-top:10px;padding-top:10px}
   .rcv{max-height:86vh;padding:22px 24px}
-  .stage{height:clamp(220px,46vh,400px)}
+  .stage{height:clamp(300px,56vh,460px)}
+  .c-card{width:clamp(150px,17vw,180px)}
   .works{padding-top:18px;padding-bottom:22px}
   .car-hint{margin-top:8px}
 }
@@ -489,7 +493,7 @@ let active=0, cards=[], dots=[], suppressClick=false;
   const c=document.createElement('div');
   c.className='c-card';
   const cover=w.cover||w.img;
-  c.innerHTML='<div class="c-poster"><img src="'+cover+'" alt="'+w.cn+'" loading="lazy"><span class="go">↗</span></div><div class="c-name">'+w.cn+'</div>';
+  c.innerHTML='<div class="c-poster"><img src="'+cover+'" alt="'+w.cn+'" loading="lazy"><span class="go">↗</span></div><div class="c-name">'+w.cn+'</div><div class="c-count">'+w.n+' / 0'+N+'</div>';
   c.addEventListener('click',()=>{ if(suppressClick)return; if(i===active){openDetail(i)}else{go(i-active)} });
   carousel.appendChild(c); cards.push(c);
   const d=document.createElement('button');
@@ -501,10 +505,11 @@ function render(){
   cards.forEach((c,i)=>{
     let o=(i-active+N)%N; if(o>N/2)o-=N;
     const a=Math.abs(o);
-    c.style.transform='translate(-50%,-50%) translateX('+(o*60)+'%) translateY('+(a*6)+'px) translateZ('+(-a*90)+'px) rotateY('+(o*-14)+'deg)';
+    /* liquid 扇形：Z轴旋转摊开 + 下凹弧线 + 紧密排列 */
+    c.style.transform='translate(-50%,-50%) translateX('+(o*55)+'%) translateY('+(a*a*26)+'px) translateZ('+(-a*40)+'px) rotate('+(o*6)+'deg) scale('+(1-a*0.04)+')';
     c.style.zIndex=String(20-a);
-    c.style.opacity=a===0?'1':a===1?'.85':a===2?'.6':'.42';
-    c.style.filter=a===0?'none':a===1?'brightness(.9)':a===2?'brightness(.72)':'brightness(.55)';
+    c.style.opacity=a===0?'1':a===1?'.92':a===2?'.7':'.5';
+    c.style.filter=a===0?'none':a===1?'brightness(.94)':a===2?'brightness(.78)':'brightness(.6)';
     c.classList.toggle('active',i===active);
   });
   dots.forEach((d,i)=>d.classList.toggle('on',i===active));
