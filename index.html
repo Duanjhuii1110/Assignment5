@@ -526,7 +526,18 @@ function render(){
   cards.forEach((c,i)=>placeCard(c,i));
   dots.forEach((d,i)=>d.classList.toggle('on',i===active));
 }
-function go(step){active=(active+step+N)%N;render()}
+/* 开场自动旋转：入场落位后整圈自转一圈回到起点，用户一操作立即停下 */
+let autoTimer=null,autoCount=0;
+function stopAutoSpin(){if(autoTimer){clearInterval(autoTimer);autoTimer=null;autoCount=0}}
+function startAutoSpin(){
+  if(reduceMotion||autoTimer)return;
+  autoCount=0;
+  autoTimer=setInterval(()=>{
+    go(1,true);
+    if(++autoCount>=N)stopAutoSpin();
+  },1500);
+}
+function go(step,auto){if(!auto)stopAutoSpin();active=(active+step+N)%N;render()}
 document.getElementById('carPrev').onclick=()=>go(-1);
 document.getElementById('carNext').onclick=()=>go(1);
 render();
@@ -556,7 +567,7 @@ function playWorksIntro(){
   cards.forEach((c,i)=>{
     setTimeout(()=>{c.classList.remove('no-trans');placeCard(c,i)},90+i*130);
   });
-  setTimeout(()=>{suppressClick=false;cards.forEach(c=>c.classList.remove('intro-play'))},90+(N-1)*130+1300);
+  setTimeout(()=>{suppressClick=false;cards.forEach(c=>c.classList.remove('intro-play'));startAutoSpin()},90+(N-1)*130+1300);
 }
 const worksSec=document.getElementById('works');
 if(worksSec&&!reduceMotion){
@@ -569,6 +580,7 @@ if(worksSec&&!reduceMotion){
 const detailOv=document.getElementById('detailOv');
 const resumeOv=document.getElementById('resumeOv');
 function openDetail(i){
+  stopAutoSpin();
   const w=WORKS[i];
   document.getElementById('dImg').src=w.img;
   document.getElementById('dNum').textContent=w.n;
