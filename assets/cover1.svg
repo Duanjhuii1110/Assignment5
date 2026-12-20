@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21262c"/><stop offset="1" stop-color="#12161a"/></linearGradient>
+</defs>
+<rect width="600" height="800" fill="url(#bg)"/>
+<text x="42" y="62" fill="#8C9297" font-size="15" font-family="Helvetica Neue,Arial,PingFang SC,sans-serif" letter-spacing="5">PORTFOLIO / 2026</text>
+<text x="558" y="66" text-anchor="end" fill="#E6E8E9" font-size="20" font-weight="900" font-family="Arial Black,Helvetica Neue,Arial,sans-serif">01</text>
+<line x1="42" y1="84" x2="558" y2="84" stroke="#3A3E42" stroke-width="1"/>
+<g>
+<circle cx="300" cy="298" r="88" fill="none" stroke="#d8b26a" stroke-width="1.5" opacity="0.45"/>
+<circle cx="300" cy="298" r="62" fill="#d8b26a" opacity="0.10"/>
+<circle cx="300" cy="298" r="62" fill="none" stroke="#d8b26a" stroke-width="2" opacity="0.9"/>
+<path d="M40 402 Q130 376 220 402 T400 402 T580 402" fill="none" stroke="#5b8fc4" stroke-width="2.6" opacity="0.9"/>
+<path d="M40 428 Q130 402 220 428 T400 428 T580 428" fill="none" stroke="#5b8fc4" stroke-width="2" opacity="0.6"/>
+<path d="M40 454 Q130 428 220 454 T400 454 T580 454" fill="none" stroke="#5b8fc4" stroke-width="1.6" opacity="0.4"/>
+<path d="M276 372 L300 320 L300 372 Z" fill="#E6E8E9" opacity="0.92"/>
+<path d="M256 372 L344 372 L332 389 L268 389 Z" fill="#d8b26a"/>
+</g>
+<text x="40" y="566" fill="#E6E8E9" font-size="64" font-weight="900" font-family="Arial Black,Helvetica Neue,Arial,sans-serif" letter-spacing="-1">老人与海</text>
+<text x="42" y="606" fill="#A8ADB2" font-size="19" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" letter-spacing="1">名著介绍视频</text>
+<text x="42" y="690" fill="#8C9297" font-size="14" font-family="Helvetica Neue,Arial,PingFang SC,sans-serif" letter-spacing="3">THE OLD MAN AND THE SEA</text>
+<text x="42" y="722" fill="#d8b26a" font-size="14" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" letter-spacing="1">AI 视频 · 68 秒</text>
+</svg>
