@@ -505,9 +505,9 @@ function render(){
   cards.forEach((c,i)=>{
     let o=(i-active+N)%N; if(o>N/2)o-=N;
     const a=Math.abs(o);
-    /* liquid 海报墙：紧密并排 + 正面朝向 + 轻微扇形，每张都清晰明亮 */
-    const focus=a===0?'1.05':(1-a*0.02);
-    c.style.transform='translate(-50%,-50%) translateX('+(o*100)+'%) translateY('+(a*a*8)+'px) translateZ('+(-a*14)+'px) rotate('+(o*4)+'deg) scale('+focus+')';
+    /* liquid 海报墙：紧密并排 + 整排左低右高斜向铺开 + 卡片自身跟着倾斜，每张都清晰 */
+    const focus=a===0?'1.06':(1-a*0.02);
+    c.style.transform='translate(-50%,-50%) translateX('+(o*100)+'%) translateY('+(-o*30)+'px) translateZ('+(-a*10)+'px) rotate('+(o*7)+'deg) scale('+focus+')';
     c.style.zIndex=String(20-a);
     c.style.opacity=a===0?'1':a===1?'.97':a===2?'.92':'.85';
     c.style.filter=a===0?'none':a===1?'brightness(.99)':a===2?'brightness(.95)':'brightness(.9)';
