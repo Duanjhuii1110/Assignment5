@@ -107,21 +107,20 @@ header .gh-btn:hover b{transform:translate(2px,-2px)}
 .band-in .t{font-family:var(--black);font-weight:900;font-size:clamp(38px,7.5vw,110px);letter-spacing:-.03em;line-height:1}
 .band-in .n{font-size:12px;letter-spacing:.28em;color:var(--dim)}
 
-/* works carousel */
+/* works carousel — vertical poster coverflow */
 #works{min-height:100svh;display:flex;flex-direction:column}
 .works{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,4vh,48px) 0 clamp(30px,5vh,64px)}
-.stage{position:relative;height:clamp(300px,54vh,560px);perspective:1500px;perspective-origin:50% 46%;overflow:hidden}
-.stage::after{content:'';position:absolute;left:12%;right:12%;bottom:2%;height:30px;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 72%);pointer-events:none;z-index:0}
+.stage{position:relative;height:clamp(420px,68vh,720px);perspective:1700px;perspective-origin:50% 46%;overflow:hidden}
+.stage::after{content:'';position:absolute;left:16%;right:16%;bottom:4%;height:34px;background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 72%);pointer-events:none;z-index:0}
 .carousel{position:absolute;inset:0;transform-style:preserve-3d}
-.c-card{position:absolute;top:50%;left:50%;width:clamp(320px,38vw,680px);aspect-ratio:16/10;border-radius:16px;overflow:hidden;cursor:pointer;border:1px solid var(--line);background:var(--card);transition:transform .62s cubic-bezier(.22,.61,.36,1),opacity .62s,filter .62s,box-shadow .62s;box-shadow:0 24px 54px rgba(0,0,0,.42)}
-.c-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.c-card .num{position:absolute;top:6px;left:16px;font-family:var(--black);font-weight:900;font-size:clamp(38px,4.6vw,66px);line-height:1;color:rgba(230,232,233,.32);letter-spacing:-.05em}
-.c-card .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 15px;background:linear-gradient(transparent,rgba(10,11,12,.92))}
-.c-card .ct{font-size:clamp(13px,1.5vw,19px);font-weight:600;letter-spacing:.01em;line-height:1.3}
-.c-card .ce{font-size:9px;letter-spacing:.16em;color:var(--mist);margin-top:5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.c-card .go{position:absolute;top:13px;right:13px;width:32px;height:32px;border:1px solid rgba(230,232,233,.65);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;opacity:0;transform:translate(-6px,6px);transition:.4s}
+.c-card{position:absolute;top:50%;left:50%;width:clamp(168px,17vw,262px);cursor:pointer;background:transparent;transition:transform .68s cubic-bezier(.22,.61,.36,1),opacity .68s,filter .68s;will-change:transform}
+.c-poster{width:100%;aspect-ratio:600/800;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 26px 60px rgba(0,0,0,.55);transition:border-color .3s,box-shadow .3s}
+.c-poster img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.c-card .go{position:absolute;top:13px;right:13px;width:32px;height:32px;border:1px solid rgba(230,232,233,.65);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;opacity:0;transform:translate(-6px,6px);transition:.4s;background:rgba(10,11,12,.35)}
 .c-card.active .go{opacity:1;transform:none}
-.c-card.active{border-color:rgba(230,232,233,.55)}
+.c-card.active .c-poster{border-color:rgba(230,232,233,.6);box-shadow:0 30px 70px rgba(0,0,0,.62)}
+.c-name{text-align:center;font-size:12px;letter-spacing:.02em;color:var(--mist);margin-top:14px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px;transition:color .3s}
+.c-card.active .c-name{color:var(--silver)}
 .car-ctrl{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:clamp(18px,3vh,30px)}
 .car-ctrl .arw{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--silver);font-size:19px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.25s}
 .car-ctrl .arw:hover{background:var(--silver);color:var(--bg);border-color:var(--silver)}
@@ -471,29 +470,30 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
 const WORKS=[
  {n:'01',cn:'老人与海 · 名著介绍视频',en:'The Old Man and the Sea',meta:'AI 创作 · 68 秒 · 8 段分镜 · 2026',
   desc:'基于海明威原著，用 AI 工具完成从剧本到成片的全流程。拆解 8 个剧情分镜，逐段生成画面、旁白与提示词，最终合成一条 68 秒的名著讲解短片——讲的是一个"不肯认输的老人"。',
-  tags:['AI 视频','名著解读','剪映'],img:'assets/work1.jpg',url:'https://duanjhuii1110.github.io/2025106079%E6%AE%B5%E4%BD%B3%E6%85%A7/Assignment1/'},
+  tags:['AI 视频','名著解读','剪映'],img:'assets/work1.jpg',cover:'assets/cover1.svg',url:'https://duanjhuii1110.github.io/2025106079%E6%AE%B5%E4%BD%B3%E6%85%A7/Assignment1/'},
  {n:'02',cn:'放映手册 · 个人电影博客',en:"DUANJIHUI'S FILM JOURNAL",meta:'网页设计 · Astro · GitHub Pages · 2026',
   desc:'一个场刊风格的个人电影博客。米白纸面、电影红点缀，六部片做成 3D 立体海报墙，点开即读解说。整站由 Astro 搭建、GitHub Pages 部署，文章用 Markdown 写。',
-  tags:['网页设计','Astro','场刊视觉'],img:'assets/work2.png',url:'https://duanjhuii1110.github.io/Assignment2/'},
+  tags:['网页设计','Astro','场刊视觉'],img:'assets/work2.png',cover:'assets/cover2.svg',url:'https://duanjhuii1110.github.io/Assignment2/'},
  {n:'03',cn:'沉默的螺旋 · 意见气候广场',en:'The Spiral of Silence',meta:'交互设计 · 传播理论 · Three.js · 2026',
   desc:'把传播学理论做成可操作的 3D 广场。黄蓝两色人群随你的选择实时变化，让"意见气候"从课本概念变成一场能亲眼看见的从众过程——你看到的是别人的表情，而不是自己的理由。',
-  tags:['交互设计','Three.js','传播理论'],img:'assets/work3.jpg',url:'https://duanjhuii1110.github.io/assignment3/'},
+  tags:['交互设计','Three.js','传播理论'],img:'assets/work3.jpg',cover:'assets/cover3.svg',url:'https://duanjhuii1110.github.io/assignment3/'},
  {n:'04',cn:'一个判了死刑的人，又活了二十年',en:'The Man Who Came Back',meta:'数据叙事 · 十页档案 · 新闻案例 · 2026',
   desc:'喜鹊谋杀案式的十页新闻档案，讲孙小果案。黑红分屏开场、童谣计数、缺失的一章、可开关的编者批注——用一整套交互去拆一份被改写过的卷宗，而不是把判决结果平铺出来。',
-  tags:['数据叙事','交互设计','新闻档案'],img:'assets/work4.jpg',url:'https://duanjhuii1110.github.io/Assignment4/'},
+  tags:['数据叙事','交互设计','新闻档案'],img:'assets/work4.jpg',cover:'assets/cover4.svg',url:'https://duanjhuii1110.github.io/Assignment4/'},
  {n:'05',cn:'四站之遥 · 老年人出行调查',en:'Four Stops Away',meta:'数据新闻 · 13 张交互图表 · 全国一等奖 · 2026',
   desc:'西安老年人公交与地铁出行差距的实地调查。五条线路分时段跟车记录，做成 13 张手机端自适应的交互图表。作品获第九届全国大学生数字编辑创新大赛数据可视化与数据新闻赛道全国一等奖。',
-  tags:['数据新闻','ECharts','全国一等奖'],img:'assets/work5.jpg',url:'https://duanjhuii1110.github.io/sizhan-zhiyao/'}
+  tags:['数据新闻','ECharts','全国一等奖'],img:'assets/work5.jpg',cover:'assets/cover5.svg',url:'https://duanjhuii1110.github.io/sizhan-zhiyao/'}
 ];
 
 const carousel=document.getElementById('carousel');
 const dotsBox=document.getElementById('carDots');
 const N=WORKS.length;
 let active=0, cards=[], dots=[], suppressClick=false, bursting=false;
-WORKS.forEach((w,i)=>{
+ WORKS.forEach((w,i)=>{
   const c=document.createElement('div');
   c.className='c-card';
-  c.innerHTML='<img src="'+w.img+'" alt="'+w.cn+'" loading="lazy"><span class="num">'+w.n+'</span><span class="go">↗</span><div class="cap"><div class="ct">'+w.cn+'</div><div class="ce">'+w.en+'</div></div>';
+  const cover=w.cover||w.img;
+  c.innerHTML='<div class="c-poster"><img src="'+cover+'" alt="'+w.cn+'" loading="lazy"><span class="go">↗</span></div><div class="c-name">'+w.cn+'</div>';
   c.addEventListener('click',()=>{ if(suppressClick||bursting)return; if(i===active){openDetail(i)}else{go(i-active)} });
   carousel.appendChild(c); cards.push(c);
   const d=document.createElement('button');
@@ -505,10 +505,10 @@ function render(){
   cards.forEach((c,i)=>{
     let o=(i-active+N)%N; if(o>N/2)o-=N;
     const a=Math.abs(o);
-    c.style.transform='translate(-50%,-50%) translateX('+(o*56)+'%) translateZ('+(-a*120)+'px) rotateY('+(o*-26)+'deg)';
+    c.style.transform='translate(-50%,-50%) translateX('+(o*66)+'%) translateY('+(a*8)+'px) translateZ('+(-a*180)+'px) rotateY('+(o*-28)+'deg)';
     c.style.zIndex=String(20-a);
-    c.style.opacity=a===0?'1':a===1?'.7':'.32';
-    c.style.filter=a===0?'none':a===1?'brightness(.8)':'brightness(.55)';
+    c.style.opacity=a===0?'1':a===1?'.78':a===2?'.48':'.3';
+    c.style.filter=a===0?'none':a===1?'brightness(.82)':'brightness(.6)';
     c.classList.toggle('active',i===active);
   });
   dots.forEach((d,i)=>d.classList.toggle('on',i===active));
