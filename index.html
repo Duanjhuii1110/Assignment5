@@ -185,6 +185,9 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
 .detail .den{font-size:12px;letter-spacing:.22em;color:var(--mist);text-transform:uppercase}
 .detail .dmeta{font-size:12px;color:var(--dim);margin-top:14px;letter-spacing:.06em}
 .detail .ddesc{color:var(--mist);font-size:clamp(14px,1.6vw,17px);line-height:1.9;margin:28px 0}
+.detail .dwhy{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--mist)}
+.detail .dwhy-k{flex:0 0 68px;color:var(--silver);font-size:11px;letter-spacing:.1em;white-space:nowrap}
+.detail .dwhy + .dwhy{border-bottom:1px solid var(--line)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
 .tags span{font-size:12px;color:var(--mist);border:1px solid var(--line);border-radius:100px;padding:7px 14px}
 .visit{display:inline-flex;align-items:center;gap:16px;background:var(--silver);color:var(--bg);border-radius:100px;padding:15px 28px;font-size:14px;font-weight:600;transition:.3s}
@@ -416,6 +419,8 @@ footer .copy{width:100%;font-size:11px;color:var(--dim);letter-spacing:.1em;marg
       <div class="den" id="dEn"></div>
       <div class="dmeta" id="dMeta"></div>
       <p class="ddesc" id="dDesc"></p>
+      <div class="dwhy"><span class="dwhy-k">我做了什么</span><span id="dRole"></span></div>
+      <div class="dwhy"><span class="dwhy-k">一句话价值</span><span id="dValue"></span></div>
       <div class="tags" id="dTags"></div>
       <a class="visit" id="dVisit" href="#" target="_blank" rel="noopener">查看作品 <span>↗</span></a>
       <div class="hintline">点右上角 × 返回作品墙</div>
@@ -487,6 +492,15 @@ const WORKS=[
  {n:'05',cn:'四站之遥 · 老年人出行调查',en:'Four Stops Away',meta:'数据新闻 · 13 张交互图表 · 全国一等奖 · 2026',
   desc:'西安老年人公交与地铁出行差距的实地调查。五条线路分时段跟车记录，做成 13 张手机端自适应的交互图表。作品获第九届全国大学生数字编辑创新大赛数据可视化与数据新闻赛道全国一等奖。',
   tags:['数据新闻','ECharts','全国一等奖'],img:'assets/work5.jpg',cover:'assets/cover5.svg',url:'https://duanjhuii1110.github.io/sizhan-zhiyao/'}
+];
+
+/* 每件作品的个人贡献与一句话价值：让详情页不跳走也能看懂 */
+const CONTRIB=[
+ {role:'独立完成：从剧本、8 个分镜到逐段生成画面与旁白，最后合成 68 秒成片。',value:'把一本名著讲成一个"不肯认输的老人"，让解读变成 68 秒能看完的故事。'},
+ {role:'独立设计与搭建：Astro 建站、Markdown 写文章、GitHub Pages 部署。',value:'把六部片做成可点开的 3D 海报墙，让博客读起来像一本场刊。'},
+ {role:'课程项目，负责可视化与交互实现，用 Three.js 搭出 3D 意见广场。',value:'让"意见气候"从课本概念变成能亲眼看见的从众过程。'},
+ {role:'独立完成：十页交互叙事的结构设计与实现。',value:'用一整套交互拆一份被改写过的卷宗，而不是把判决结果平铺出来。'},
+ {role:'课程 / 比赛项目，负责实地跟车调研与交互图表实现。',value:'13 张手机端图表呈现西安老年人的出行差距，获全国一等奖。'}
 ];
 
 const carousel=document.getElementById('carousel');
@@ -608,6 +622,8 @@ function openDetail(i){
   document.getElementById('dEn').textContent=w.en;
   document.getElementById('dMeta').textContent=w.meta;
   document.getElementById('dDesc').textContent=w.desc;
+  document.getElementById('dRole').textContent=CONTRIB[i].role;
+  document.getElementById('dValue').textContent=CONTRIB[i].value;
   const tg=document.getElementById('dTags'); tg.innerHTML='';
   w.tags.forEach(t=>{const s=document.createElement('span');s.textContent=t;tg.appendChild(s)});
   document.getElementById('dVisit').href=w.url;
