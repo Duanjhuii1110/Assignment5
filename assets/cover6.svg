@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21262c"/><stop offset="1" stop-color="#12161a"/></linearGradient>
+</defs>
+<rect width="600" height="800" fill="url(#bg)"/>
+<text x="42" y="62" fill="#8C9297" font-size="15" font-family="Helvetica Neue,Arial,PingFang SC,sans-serif" letter-spacing="5">PORTFOLIO / 2026</text>
+<text x="558" y="66" text-anchor="end" fill="#E6E8E9" font-size="20" font-weight="900" font-family="Arial Black,Helvetica Neue,Arial,sans-serif">06</text>
+<line x1="42" y1="84" x2="558" y2="84" stroke="#3A3E42" stroke-width="1"/>
+<g stroke="#d9b382" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="300" cy="360" r="102" stroke-width="3"/>
+  <ellipse cx="222" cy="286" rx="30" ry="52" transform="rotate(-24 222 286)" stroke-width="3"/>
+  <ellipse cx="378" cy="286" rx="30" ry="52" transform="rotate(24 378 286)" stroke-width="3"/>
+  <circle cx="266" cy="352" r="28" stroke-width="3"/>
+  <circle cx="334" cy="352" r="28" stroke-width="3"/>
+  <line x1="294" y1="352" x2="306" y2="352" stroke-width="3"/>
+  <path d="M292,394 Q300,404 308,394" stroke-width="3"/>
+  <path d="M300,398 L300,410 M300,410 Q288,420 280,410 M300,410 Q312,420 320,410" stroke-width="2.5"/>
+</g>
+<circle cx="266" cy="352" r="9" fill="#d9b382"/>
+<circle cx="334" cy="352" r="9" fill="#d9b382"/>
+<g fill="#d9b382" opacity="0.85">
+  <circle cx="150" cy="250" r="5"/><circle cx="138" cy="236" r="3"/><circle cx="160" cy="236" r="3"/><circle cx="172" cy="250" r="3"/>
+  <circle cx="452" cy="452" r="5"/><circle cx="440" cy="438" r="3"/><circle cx="462" cy="438" r="3"/><circle cx="474" cy="452" r="3"/>
+</g>
+<text x="300" y="504" text-anchor="middle" fill="#8C9297" font-size="14" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" letter-spacing="3">今天也要贴贴</text>
+<text x="40" y="566" fill="#E6E8E9" font-size="64" font-weight="900" font-family="Arial Black,Helvetica Neue,Arial,sans-serif" letter-spacing="-1">糯糯的小屋</text>
+<text x="42" y="606" fill="#A8ADB2" font-size="19" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" letter-spacing="1">宠物互动小游戏</text>
+<text x="42" y="690" fill="#8C9297" font-size="14" font-family="Helvetica Neue,Arial,PingFang SC,sans-serif" letter-spacing="3">NUONUO'S LITTLE HOUSE</text>
+<text x="42" y="722" fill="#d9b382" font-size="14" font-family="PingFang SC,Microsoft YaHei,Arial,sans-serif" letter-spacing="1">互动小游戏 · 自动存档</text>
+</svg>
