@@ -1,1 +1,67 @@
-IyDmrrXkvbPmhacgwrcg5Liq5Lq6566A5Y6G5LiO5L2c5ZOB6ZuG77yIQXNzaWdubWVudDXvvIkNCg0K44CK5paw5aqS5L2T5Lqk5LqS6K6+6K6h44CL5pyf5pyr5aSn5L2c5Lia44CC5LiA5Lu95Y+v5rua5Yqo55qE6ZO255m96LaF5aSn5a2X6KeG6KeJ5L2c5ZOB6ZuG77ya55S16ISR5LiK5piv5Y2V6aG1572R56uZ77yM5omL5py65LiK5Y+v5re75Yqg5Yiw5Li75bGP5bmV44CB5YWo5bGP5omT5byA77yIUFdB77yJ44CCDQoNCi0g57q/5LiK5Zyw5Z2A77yaaHR0cHM6Ly9kdWFuamh1aWkxMTEwLmdpdGh1Yi5pby9Bc3NpZ25tZW50NS8NCi0g5rqQ56CB5LuT5bqT77yaaHR0cHM6Ly9naXRodWIuY29tL0R1YW5qaHVpaTExMTAvQXNzaWdubWVudDUNCi0g5L2c6ICF77ya5q615L2z5oWnIMK3IDIwMjUxMDYwNzkgwrcg6KW/5YyX5aSn5a2m5paw6Ze75Lyg5pKt5a2m6Zmi5pm66IO95Lyg5pKt5LiT5LiaDQoNCiMjIOe9keermee7k+aehA0KDQrlm5vmrrXlj5nkuovvvIzlr7nlupTjgIzmiJHmmK/osIEgLyDmiJHog73lgZrku4DkuYggLyDmiJHlgZrkuobku4DkuYggLyDlpoLkvZXmib7liLDmiJHjgI3vvJoNCg0K6Zmk6aaW6aG1IGBpbmRleC5odG1sYO+8iOWNlemhtea7muWKqCArIOivpuaDhea1ruWxgu+8ieWklu+8jOWPpuacieS4pOS4qumdmeaAgeS6jOe6p+mhtemdou+8jOS4juivvueoi+e7k+aehOWbvuWvuem9kO+8mg0KDQotIGBpbmRleDAxLmh0bWxg77ya5Liq5Lq6566A5Y6G6aG177yI5a6M5pW0566A5Y6G55qE54us56uL5Y2w5Yi354mI77yJDQotIGBpbmRleDAyLmh0bWxg77ya6K++56iL5L2c5ZOB6aG177yI5LiD5Lu25L2c5ZOB55qE5Y2h54mH572R5qC85LiO57q/5LiK6ZO+5o6l77yJDQoNCuS4pOiAheWFseeUqCBgb3RoZXIvY291cnNlLmNzc2DvvIzpobbpg6jlr7zoiKrlj6/kupLnm7jot7PovazjgIHov5Tlm57pppbpobXvvJvpppbpobXpobbpg6jlr7zoiKrkuZ/liqDkuobjgIznroDljobpobUgLyDkvZzlk4HpobXjgI3lhaXlj6PjgIINCg0K5Zub5q615Y+Z5LqL77yM5a+55bqU44CM5oiR5piv6LCBIC8g5oiR6IO95YGa5LuA5LmIIC8g5oiR5YGa5LqG5LuA5LmIIC8g5aaC5L2V5om+5Yiw5oiR44CN77yaDQoNCjEuICoqMDEgV0hPIEkgQU3vvIjpppblsY/vvIkqKu+8muWKqOaAgemTtuays+iDjOaZryArIOi2heWkp+WtlyBgRFVBTiBKSUFIVUlgICsg5Y+v54K55Ye75bGV5byA55qE546755KD5ZCN54mH5Y2h77yI54K55byA5Y2z5a6M5pW0566A5Y6G77yJ44CC5LiL5pa55Lik5Liq5pWw5a2X77yaMDEg5YWo5Zu95LiA562J5aWW44CBMDcg5Lu25Zyo57q/5L2c5ZOB44CCDQoyLiAqKjAyIFdIQVQgSSBDQU4gRE8qKu+8muiHqui/sOOAgeato+WcqOWBmu+8iE5PV++8ieOAgeW3peWFt+euse+8iFRPT0xCT1jvvInkuI7kuKTkuKrmlbDlrZfjgIINCjMuICoqMDMgV0hBVCBJJ1ZFIERPTkXvvIjkvZzlk4HlopnvvIkqKu+8mjcg5Lu25L2c5ZOB5Zu05oiQIDNEIOeOr+W9ou+8jOWFpeWcuuaXtuaUtue0p+Wwj+WchuafseW/q+i9rCDihpIg5oWi6L2s5pKR5byA5oiQ546vIOKGkiDlgZznqLPlkI7ljaHniYfmlL7lpKflm57lvLnvvJvmlK/mjIHnrq3lpLQgLyDlnIbngrkgLyDmi5bliqggLyDplK7nm5jlm5vnp43liIfmjaLvvIzku6Xlj4rmjInnsbvlnovnrZvpgInvvIjlhajpg6ggLyDop4bpopEgLyDnvZHpobUgLyAzRCDkuqTkupIgLyDmlbDmja7mlrDpl7sgLyDlsI/muLjmiI/vvInvvJvngrnkuK3pl7TljaHniYflvLnlh7ror6bmg4XvvIzlkKvnroDku4vjgIHjgIzmiJHlgZrkuobku4DkuYggLyDkuIDlj6Xor53ku7flgLzjgI3kuKTooYzkuI7ljp/nvZHlnYDot7PovazjgIINCjQuICoqMDQgRklORCBNRSoq77ya6YKu566x44CBR2l0SHViIOetieiBlOezu+aWueW8j++8jOmAkOihjOWkp+Wtl+aCrOWBnOWPjemmiOOAgg0KDQrkuIPku7bkvZzlk4HvvJoNCg0KfCDnvJblj7cgfCDkvZzlk4EgfCDnsbvlnosgfCDnur/kuIrpk77mjqUgfA0KfC0tLXwtLS18LS0tfC0tLXwNCnwgMDEgfCDogIHkurrkuI7mtbcgwrcg5ZCN6JGX5LuL57uN6KeG6aKRIHwg6KeG6aKRIHwgaHR0cHM6Ly9kdWFuamh1aWkxMTEwLmdpdGh1Yi5pby8yMDI1MTA2MDc5JUU2JUFFJUI1JUU0JUJEJUIzJUU2JTg1JUE3L0Fzc2lnbm1lbnQxLyB8DQp8IDAyIHwg5pS+5pig5omL5YaMIMK3IOS4quS6uueUteW9seWNmuWuoiB8IOe9kemhtSB8IGh0dHBzOi8vZHVhbmpodWlpMTExMC5naXRodWIuaW8vQXNzaWdubWVudDIvIHwNCnwgMDMgfCDmsonpu5jnmoTonrrml4sgwrcg5oSP6KeB5rCU5YCZ5bm/5Zy6IHwgM0Qg5Lqk5LqSIHwgaHR0cHM6Ly9kdWFuamh1aWkxMTEwLmdpdGh1Yi5pby9hc3NpZ25tZW50My8gfA0KfCAwNCB8IOS4gOS4quWIpOS6huatu+WIkeeahOS6uu+8jOWPiOa0u+S6huS6jOWNgeW5tCB8IOaVsOaNruWPmeS6iyB8IGh0dHBzOi8vZHVhbmpodWlpMTExMC5naXRodWIuaW8vQXNzaWdubWVudDQvIHwNCnwgMDUgfCDlm5vnq5nkuYvpgaUgwrcg6ICB5bm05Lq65Ye66KGM6LCD5p+lIHwg5pWw5o2u5paw6Ze7IHwgaHR0cHM6Ly9kdWFuamh1aWkxMTEwLmdpdGh1Yi5pby9zaXpoYW4temhpeWFvLyB8DQp8IDA2IHwg57Ov57Ov55qE5bCP5bGLIMK3IOWuoOeJqeS6kuWKqOWwj+a4uOaIjyB8IOWwj+a4uOaIjyB8IGh0dHBzOi8vZHVhbmpodWlpMTExMC5naXRodWIuaW8vcHVwcHktc3R1ZGlvLyB8DQp8IDA3IHwg57uS57uS5rW35bKb5LmQ5ZutIMK3IOS8muWKqOeahOavm+avoeWwj+S4lueVjCB8IDNEIOS6pOS6kiB8IGh0dHBzOi8vcm9teS04MjYuZ2l0aHViLmlvL3dvb2wtaXNsYW5kLXBhcmsvIHwNCg0KIyMg5Lqk5LqS5LiO5Yqo5pWIDQoNCi0gKirnnJ/kuqTkupIqKu+8iOeUqOaIt+aTjeS9nCDihpIg5Y+N6aaIIOKGkiDnirbmgIHmlLnlj5jvvInvvJrlkI3niYfljaHlsZXlvIAv5pS26LW3566A5Y6G44CB5L2c5ZOB5aKZ5Zub56eN5YiH5o2i44CB5YiG57G7562b6YCJ44CB6K+m5oOF5rWu5bGC5byA5ZCI44CB6ZO25rKz6IOM5pmv6ZqP6byg5qCH6KeG5beu5LiO54K55Ye754iG5Y+R44CCDQotICoq5Yqo5pWIKirvvJpDYW52YXMg6ZO25rKz6Ieq6L2s44CB5rua5Yqo5YWl5Zy65reh5YWl44CB5L2c5ZOB5aKZ5LiJ5q615YWl5Zy65Yqo55S777yI5ZCrIGBwcmVmZXJzLXJlZHVjZWQtbW90aW9uYCDpmY3nuqfvvInjgIINCg0KIyMg5oqA5pyvDQoNCi0g5Y2V5paH5Lu2IGBpbmRleC5odG1sYO+8jOmbtuWklumDqOS+nei1lu+8m+WOn+eUnyBDU1Mg5Y+Y6YeP5YGa6YWN6Imy77yMQ1NTIDNEIOWBmueOr+W9ou+8jGBJbnRlcnNlY3Rpb25PYnNlcnZlcmAg5YGa5rua5Yqo5YWl5Zy677yMYHJlcXVlc3RBbmltYXRpb25GcmFtZWAg6YCQ5bin6amx5Yqo5YWl5Zy65Yqo55S744CCDQotIFBXQe+8mmBtYW5pZmVzdC53ZWJtYW5pZmVzdGAgKyBgc3cuanNgICsgYGFzc2V0cy9pY29uLnBuZ2DvvIzmlK/mjIHjgIzmt7vliqDliLDkuLvlsY/luZXjgI3lhajlsY/miZPlvIDjgIINCi0g5Zu+54mH57uf5LiA5pS+IGBpbWFnZXMvYO+8jOS9nOWTgeerlueJiOWwgemdoiBgY292ZXIxLnN2Z2DvvZ5gY292ZXI3LnN2Z2DvvIzor6bmg4Xlm74gYHdvcmsxLmpwZ2DvvZ5gd29yazcuanBnYO+8iOWOi+e8qeS4uiBKUEcg5o6n5Yi25L2T56ev77yJ77ybUFdBIOWbvuagh+aUviBgYXNzZXRzL2DjgIINCi0g6YOo572y77yaR2l0SHViIEFjdGlvbnPvvIhgLmdpdGh1Yi93b3JrZmxvd3MvZGVwbG95LnltbGDvvInihpIgR2l0SHViIFBhZ2Vz44CCDQoNCiMjIOmhueebruaWh+ahow0KDQp8IOaWh+S7tiB8IOivtOaYjiB8DQp8LS0tfC0tLXwNCnwgYFJFQURNRS5tZGAgfCDor7TmmI7kuabvvJrpobnnm67mpoLop4jjgIHnvZHnq5nnu5PmnoTjgIHkvZzlk4HmuIXljZXkuI7orr7orqHljp/liJnvvIjmnKzmlofku7bvvIkgfA0KfCBgYnJpZWYubWRgIHwg5Lu75Yqh5Lmm77ya6K++56iL6KaB5rGC5ouG6Kej5LiO5Lqk5LuY5riF5Y2VIHwNCnwgYHByZC5tZGAgfCDkuqflk4HpnIDmsYLmlofmoaPvvJrnlKjmiLfjgIHlip/og73jgIHpqozmlLbmoIflh4YgfA0KfCBgcGxhbi5tZGAgfCDpobnnm67orqHliJLkuI7ov63ku6PorrDlvZUgfA0KfCBgZGVzaWduLm1kYCB8IOiuvuiuoeinhOiMg++8mumFjeiJsuOAgeWtl+S9k+OAgeeJiOW8j+OAgeWKqOaViOOAgeWTjeW6lOW8jyB8DQp8IGBza2lsbHMubWRgIHwg5oqA6IO95riF5Y2V77ya5pys5L2c5ZOB55So5Yiw55qE5oqA5pyv5LiO5a+55bqU6IO95YqbIHwNCnwgYGFnZW50Lm1kYCB8IEFnZW50IOihjOS4uuWHhuWIme+8muS6uuacuuWNj+S9nOe6puWumiB8DQp8IGBoYW5kb2ZmLm1kYCB8IOS6pOaOpeivtOaYju+8muebruW9leOAgemDqOe9sua1geeoi+OAgee7tOaKpOS4juW3suefpeWdkSB8DQp8IGBpbmZvLm1kYCB8IOeugOWOhuS/oeaBr+aVsOaNrua6kO+8iOWQqyBgcGhvdG9gIOWNoOS9jeivtOaYju+8iSB8DQoNCiMjIOiuvuiuoeWOn+WImQ0KDQrkuIPku7bkvZzlk4Hop4bop4nlt67lvILmnoHlpKfvvIjpu5HnuqLmoaPmoYggLyDnsbPnmb3ljZrlrqIgLyAzRCDlrp7pqowgLyDmlbDmja7lm77ooaggLyDop4bpopEgLyDlpbbmsrnoibLlsI/muLjmiI8gLyDmr5vmr6HnsonkuZDlm63vvInvvIzmlYXnlKjkuK3mgKfnmoTpk7bnmb3lpJblo7Pnu5/kuIDvvIzogIzpnZ7mlLnpgKDkvZzlk4HmnKzouqvjgILliJvmlrDkuI3lnKjmioDmnK/loIbnoIzvvIzogIzlnKjkvZPpqozvvJrnu5/kuIDlhaXlj6PjgIHmiavnoIHljbPnnIvjgIHnroDljoblj6/mjqfliLbpmIXor7vmt7HluqbjgIHkvZzlk4Hlj6/mjInnsbvlnovlv6vpgJ/nrZvpgInjgIINCg==
+# 段佳慧 · 个人简历与作品集（Assignment5）
+
+《新媒体交互设计》期末大作业。一份可滚动的银白超大字视觉作品集：电脑上是单页网站，手机上可添加到主屏幕、全屏打开（PWA）。
+
+- 线上地址：https://duanjhuii1110.github.io/Assignment5/
+- 源码仓库：https://github.com/Duanjhuii1110/Assignment5
+- 作者：段佳慧 · 2025106079 · 西北大学新闻传播学院智能传播专业
+
+## 网站结构
+
+四段叙事，对应「我是谁 / 我能做什么 / 我做了什么 / 如何找到我」：
+
+除首页 `index.html`（单页滚动 + 详情浮层）外，另有两个静态二级页面，与课程结构图对齐：
+
+- `index01.html`：个人简历页（完整简历的独立印刷版）
+- `index02.html`：课程作品页（七件作品的卡片网格与线上链接）
+
+两者共用 `other/course.css`，顶部导航可互相跳转、返回首页；首页顶部导航也加了「简历页 / 作品页」入口。
+
+四段叙事，对应「我是谁 / 我能做什么 / 我做了什么 / 如何找到我」：
+
+1. **01 WHO I AM（首屏）**：动态银河背景 + 超大字 `DUAN JIAHUI` + 可点击展开的玻璃名片卡（点开即完整简历）。下方两个数字：01 全国一等奖、07 件在线作品。
+2. **02 WHAT I CAN DO**：自述、正在做（NOW）、工具箱（TOOLBOX）与两个数字。
+3. **03 WHAT I'VE DONE（作品墙）**：7 件作品围成 3D 环形，入场时收紧小圆柱快转 → 慢转撑开成环 → 停稳后卡片放大回弹；支持箭头 / 圆点 / 拖动 / 键盘四种切换，以及按类型筛选（全部 / 视频 / 网页 / 3D 交互 / 数据新闻 / 小游戏）；点中间卡片弹出详情，含简介、「我做了什么 / 一句话价值」两行与原网址跳转。
+4. **04 FIND ME**：邮箱、GitHub 等联系方式，逐行大字悬停反馈。
+
+七件作品：
+
+| 编号 | 作品 | 类型 | 线上链接 |
+|---|---|---|---|
+| 01 | 老人与海 · 名著介绍视频 | 视频 | https://duanjhuii1110.github.io/2025106079%E6%AE%B5%E4%BD%B3%E6%85%A7/Assignment1/ |
+| 02 | 放映手册 · 个人电影博客 | 网页 | https://duanjhuii1110.github.io/Assignment2/ |
+| 03 | 沉默的螺旋 · 意见气候广场 | 3D 交互 | https://duanjhuii1110.github.io/assignment3/ |
+| 04 | 一个判了死刑的人，又活了二十年 | 数据叙事 | https://duanjhuii1110.github.io/Assignment4/ |
+| 05 | 四站之遥 · 老年人出行调查 | 数据新闻 | https://duanjhuii1110.github.io/sizhan-zhiyao/ |
+| 06 | 糯糯的小屋 · 宠物互动小游戏 | 小游戏 | https://duanjhuii1110.github.io/puppy-studio/ |
+| 07 | 绒绒海岛乐园 · 会动的毛毡小世界 | 3D 交互 | https://romy-826.github.io/wool-island-park/ |
+
+## 交互与动效
+
+- **真交互**（用户操作 → 反馈 → 状态改变）：名片卡展开/收起简历、作品墙四种切换、分类筛选、详情浮层开合、银河背景随鼠标视差与点击爆发。
+- **动效**：Canvas 银河自转、滚动入场淡入、作品墙三段入场动画（含 `prefers-reduced-motion` 降级）。
+
+## 技术
+
+- 单文件 `index.html`，零外部依赖；原生 CSS 变量做配色，CSS 3D 做环形，`IntersectionObserver` 做滚动入场，`requestAnimationFrame` 逐帧驱动入场动画。
+- PWA：`manifest.webmanifest` + `sw.js` + `assets/icon.png`，支持「添加到主屏幕」全屏打开。
+- 图片统一放 `images/`，作品竖版封面 `cover1.svg`～`cover7.svg`，详情图 `work1.jpg`～`work7.jpg`（压缩为 JPG 控制体积）；PWA 图标放 `assets/`。
+- 部署：GitHub Actions（`.github/workflows/deploy.yml`）→ GitHub Pages。
+
+## 项目文档
+
+| 文件 | 说明 |
+|---|---|
+| `README.md` | 说明书：项目概览、网站结构、作品清单与设计原则（本文件） |
+| `brief.md` | 任务书：课程要求拆解与交付清单 |
+| `prd.md` | 产品需求文档：用户、功能、验收标准 |
+| `plan.md` | 项目计划与迭代记录 |
+| `design.md` | 设计规范：配色、字体、版式、动效、响应式 |
+| `skills.md` | 技能清单：本作品用到的技术与对应能力 |
+| `agent.md` | Agent 行为准则：人机协作约定 |
+| `handoff.md` | 交接说明：目录、部署流程、维护与已知坑 |
+| `info.md` | 简历信息数据源（含 `photo` 占位说明） |
+
+## 设计原则
+
+七件作品视觉差异极大（黑红档案 / 米白博客 / 3D 实验 / 数据图表 / 视频 / 奶油色小游戏 / 毛毡粉乐园），故用中性的银白外壳统一，而非改造作品本身。创新不在技术堆砌，而在体验：统一入口、扫码即看、简历可控制阅读深度、作品可按类型快速筛选。
