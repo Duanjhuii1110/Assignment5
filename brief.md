@@ -13,7 +13,7 @@
 | 类别 | 要求 | 本作品对应 |
 |---|---|---|
 | 数据 | 简历信息（info.md + photo） | `info.md` 完整收录；`photo` 为占位说明，页面首屏用「段」字字标头像（未放真人照片） |
-| 数据 | 4 次 assignment 或 4 个代表作（链接） | 收录 6 件作品及各自线上链接，超出最低要求 |
+| 数据 | 4 次 assignment 或 4 个代表作（链接） | 收录 7 件作品及各自线上链接，超出最低要求 |
 | 项目文档 | 说明书 / 任务书 / PRD | `readme.md` / `brief.md` / `prd.md` |
 | 项目文档 | 项目计划 Plan.md | `plan.md` |
 | 项目文档 | 设计规范 Design.md / 技能 Skills.md | `design.md` / `skills.md` |
